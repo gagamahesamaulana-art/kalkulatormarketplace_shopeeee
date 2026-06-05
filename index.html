@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kalkulasi Shope Ku — by Gaga Mahesa M.Y</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#064e23;--g2:#0d7a38;--g3:#16a34a;--g4:#22c55e;--g5:#4ade80;--g6:#bbf7d0;--g7:#dcfce7;--g8:#f0fdf4;
+  --r1:#7f1d1d;--r2:#b91c1c;--r3:#dc2626;--r4:#ef4444;--r5:#f87171;--r6:#fecaca;--r7:#fee2e2;
+  --y1:#713f12;--y2:#d97706;--y3:#f59e0b;--y4:#fde68a;--y5:#fef9c3;
+  --dark:#061a0e;--ink:#0f2d17;--muted:#3d6b4f;--subtle:#7aab8a;--border:#cde8d6;--bg:#f7fdf9;--card:#ffffff;
+  --shadow-sm:0 1px 3px rgba(6,78,35,.07),0 2px 8px rgba(6,78,35,.05);
+  --shadow:0 2px 8px rgba(6,78,35,.08),0 6px 24px rgba(6,78,35,.06);
+  --shadow-lg:0 8px 32px rgba(6,78,35,.12);
+  --r:10px;--rl:16px;--rxl:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
+
+/* ── HEADER ── */
+.hdr{
+  background:linear-gradient(135deg,var(--g1) 0%,#0b6230 50%,#104d25 100%);
+  padding:0;position:relative;overflow:hidden;
+}
+.hdr-deco1{position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(34,197,94,.08)}
+.hdr-deco2{position:absolute;bottom:-60px;left:20%;width:200px;height:200px;border-radius:50%;background:rgba(220,38,38,.06)}
+.hdr-deco3{position:absolute;top:20px;left:-40px;width:150px;height:150px;border-radius:50%;background:rgba(34,197,94,.05)}
+.hdr-inner{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:28px 20px 22px}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:5px 14px}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--g4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.brand-text{font-size:11px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.06em;text-transform:uppercase}
+.update-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.chip-red{background:rgba(239,68,68,.8);color:#fff}
+.chip-green{background:rgba(34,197,94,.25);border:1px solid rgba(34,197,94,.4);color:var(--g5)}
+.hdr-main{}
+.app-title{font-size:32px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:6px;letter-spacing:-.02em}
+.app-title .hl{color:var(--g4)}
+.app-title .red{color:#fca5a5}
+.app-by{font-size:13px;color:rgba(255,255,255,.5);font-weight:400;margin-bottom:8px}
+.app-by strong{color:rgba(255,255,255,.8);font-weight:700}
+.app-desc{font-size:13px;color:rgba(255,255,255,.6);max-width:520px}
+
+/* ── BODY ── */
+.body{max-width:960px;margin:0 auto;padding:20px 16px 80px}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:4px;margin-bottom:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+.tab{flex:1;min-width:fit-content;padding:9px 10px;border:none;cursor:pointer;border-radius:var(--r);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;background:transparent;color:var(--muted);transition:.2s;white-space:nowrap}
+.tab.on{background:var(--g1);color:#fff;box-shadow:0 2px 10px rgba(6,78,35,.3)}
+.pnl{display:none}.pnl.on{display:block}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--g7)}
+.ci{width:36px;height:36px;border-radius:10px;background:var(--g7);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ct{font-size:14px;font-weight:800;color:var(--g1)}
+.cs{font-size:11px;color:var(--subtle);margin-top:1px}
+
+/* ── FIELDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+.f input,.f select,.f textarea{width:100%;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;border:1.5px solid var(--border);border-radius:var(--r);background:var(--g8);color:var(--ink);outline:none;transition:.18s;padding:0 12px;height:40px}
+.f input:focus,.f select:focus{border-color:var(--g3);background:#fff;box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+.pfx{position:relative}
+.pfx input{padding-left:38px}
+.pfx::before{content:'Rp';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--subtle);pointer-events:none;z-index:1}
+
+/* ── SEARCH BOX ── */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap input{width:100%;height:40px;padding:0 12px 0 38px;font-size:14px;border:1.5px solid var(--border);border-radius:var(--r);background:#fff;color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--g3)}
+.search-wrap::before{content:'🔍';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+
+/* ── CATEGORY SELECT ── */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:360px;overflow-y:auto;padding-right:4px}
+.cat-item{
+  padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;
+  transition:.15s;background:#fff;
+}
+.cat-item:hover{border-color:var(--g3);background:var(--g8)}
+.cat-item.sel{border-color:var(--g2);background:var(--g7);box-shadow:0 0 0 2px rgba(22,163,74,.15)}
+.cat-item .ci-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.cat-item .ci-sub{font-size:11px;color:var(--subtle);line-height:1.4}
+.cat-item .ci-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:5px}
+.cat-item .ci-lbl{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;display:inline-block;margin-right:4px;letter-spacing:.04em}
+.bg-red{background:var(--r7);color:var(--r2)}
+.bg-ora{background:#fff3cd;color:#854f0b}
+.bg-yel{background:var(--y5);color:var(--y1)}
+.bg-grn{background:var(--g7);color:var(--g1)}
+.bg-cyn{background:#e0f2fe;color:#075985}
+.bg-vio{background:#f3e8ff;color:#581c87}
+.pct-hi{background:var(--r7);color:var(--r1)}
+.pct-mid{background:#fff3cd;color:#713f12}
+.pct-lo{background:var(--g7);color:var(--g1)}
+.pct-xlo{background:#e0f2fe;color:#075985}
+
+/* ── TOGGLE ── */
+.tog-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g8)}
+.tog-row:last-child{border-bottom:none;padding-bottom:0}
+.tog-info{}
+.tog-name{font-size:13px;font-weight:700;color:var(--ink)}
+.tog-sub{font-size:11px;color:var(--subtle);margin-top:1px}
+.tog-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sw{position:relative;width:44px;height:26px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw-t{position:absolute;inset:0;border-radius:26px;background:var(--border);cursor:pointer;transition:.2s}
+.sw-t::before{content:'';position:absolute;height:20px;width:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sw input:checked~.sw-t{background:var(--g2)}
+.sw input:checked~.sw-t::before{transform:translateX(18px)}
+
+/* ── BADGE ── */
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.04em;margin-left:5px}
+.bdg-w{background:#dbeafe;color:#1e40af}
+.bdg-o{background:#fff3cd;color:#854f0b}
+.bdg-r{background:var(--r7);color:var(--r2)}
+.bdg-g{background:var(--g7);color:var(--g1)}
+
+/* ── SUB PANEL ── */
+.spnl{background:var(--g8);border-radius:var(--r);padding:12px;margin-top:6px;border:1px solid var(--border)}
+.rg{display:flex;flex-direction:column;gap:7px}
+.ro{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.4}
+.ro input[type=radio]{accent-color:var(--g2);width:15px;height:15px;flex-shrink:0}
+
+/* ── RESULTS ── */
+.res-box{
+  background:linear-gradient(135deg,var(--g1) 0%,#0b5e2a 60%,#0f4a22 100%);
+  border-radius:var(--rl);padding:20px;margin-bottom:14px;position:relative;overflow:hidden;
+}
+.res-box::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(34,197,94,.08)}
+.res-box::after{content:'';position:absolute;bottom:-30px;left:10%;width:100px;height:100px;border-radius:50%;background:rgba(220,38,38,.06)}
+.res-title{font-size:10px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;position:relative;z-index:1}
+.m4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1}
+.mc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:12px}
+.mc.hl{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.3)}
+.mc.dng{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3)}
+.mc.wrn{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3)}
+.ml{font-size:10px;color:rgba(255,255,255,.55);font-weight:500;margin-bottom:3px}
+.mv{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#fff;word-break:break-all}
+.mv.grn{color:var(--g4)}
+.mv.red{color:#fca5a5}
+.mv.wrn{color:#fde68a}
+
+/* ── METER ── */
+.mtr-wrap{margin:16px 0 4px;position:relative;z-index:1}
+.mtr-lbl{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px}
+.mtr-bar{height:12px;border-radius:12px;background:rgba(255,255,255,.1);overflow:visible;position:relative}
+.mtr-fill{height:100%;border-radius:12px;background:linear-gradient(90deg,#ef4444 0%,#f59e0b 40%,#22c55e 75%,#16a34a 100%)}
+.mtr-ptr{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--g1);transform:translateX(-50%);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:left .4s ease;z-index:2}
+
+/* ── BREAKDOWN ── */
+.bk{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.bk-hdr{background:var(--g7);padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
+.bk-ht{font-size:13px;font-weight:800;color:var(--g1)}
+.bk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--g8);font-size:13px}
+.bk-row:last-child{border-bottom:none}
+.bk-row.tot{background:var(--g8);font-weight:700;font-size:14px;border-top:2px solid var(--border)}
+.bk-row.inc{background:linear-gradient(90deg,rgba(34,197,94,.05),transparent)}
+.bk-n{color:var(--muted);flex:1;padding-right:8px;line-height:1.4}
+.bk-v{font-family:'JetBrains Mono',monospace;font-weight:700;min-width:120px;text-align:right}
+.bk-v.neg{color:var(--r3)}
+.bk-v.pos{color:var(--g2)}
+
+/* ── REPRICE BOX ── */
+.reprice{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:var(--rl);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.reprice::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(34,197,94,.07)}
+.reprice-title{font-size:11px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;position:relative;z-index:1}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.rp-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:12px}
+.rp-lbl{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:4px}
+.rp-val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#fff}
+
+/* ── TIPS ── */
+.tip{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px;line-height:1.5}
+.tip:last-child{border-bottom:none}
+.tip-g{background:#f0fdf4}
+.tip-r{background:#fff5f5}
+.tip-y{background:#fffbeb}
+.tip-b{background:#f0f9ff}
+.tip-ic{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--g1);color:#fff;padding:10px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.04em}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:var(--g8)}
+.tbl th:last-child,.tbl td:last-child{text-align:center}
+.pct{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;padding:3px 9px;border-radius:20px}
+
+/* ── CHANGELOG ── */
+.cl{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cl:last-child{border-bottom:none}
+.cl-d{font-size:10px;font-weight:800;color:#fff;background:var(--g1);padding:3px 8px;border-radius:6px;white-space:nowrap;height:fit-content;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.cl-t{font-size:13px;font-weight:700;margin-bottom:3px}
+.cl-b{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── HPP ── */
+.hpp-detail{background:var(--g8);border-radius:var(--r);padding:14px;border:1px solid var(--border)}
+.hpp-r{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.hpp-r.sep{border-top:1px dashed var(--border);margin-top:6px;padding-top:9px;font-weight:700;font-size:14px}
+
+/* ── DISCLAIMER ── */
+.disc{background:var(--g7);border-radius:var(--r);padding:12px 14px;font-size:12px;color:var(--g1);border:1px solid var(--g6);line-height:1.6;margin-top:10px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .g2,.g3{grid-template-columns:1fr}
+  .m4,.rp-grid{grid-template-columns:1fr 1fr}
+  .app-title{font-size:24px}
+  .cat-grid{grid-template-columns:1fr}
+  .tabs{gap:3px}
+  .tab{font-size:11px;padding:8px 6px}
+  .mv{font-size:15px}
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--g8)}
+::-webkit-scrollbar-thumb{background:var(--g6);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-deco1"></div><div class="hdr-deco2"></div><div class="hdr-deco3"></div>
+  <div class="hdr-inner">
+    <div class="hdr-top">
+      <div class="brand-pill"><span class="brand-dot"></span><span class="brand-text">Shopee Seller Tools</span></div>
+      <div class="update-chips">
+        <span class="chip chip-red">⚡ GOE NAIK MEI 2026</span>
+        <span class="chip chip-green">✓ DATA RESMI 2026</span>
+      </div>
+    </div>
+    <div class="hdr-main">
+      <h1 class="app-title">Kalkulasi <span class="hl">Shope</span> <span class="red">Ku</span></h1>
+      <p class="app-by">by <strong>Gaga Mahesa M.Y</strong></p>
+      <p class="app-desc">Kalkulator biaya Shopee paling lengkap — admin, GOE, iklan, pre-order, retur, afiliasi & profit bersih</p>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab on" onclick="sw(this,'kalkulator')">🧮 Kalkulator</button>
+    <button class="tab" onclick="sw(this,'kategori')">📋 Kategori</button>
+    <button class="tab" onclick="sw(this,'panduan')">📖 Panduan</button>
+    <button class="tab" onclick="sw(this,'changelog')">🔔 Update</button>
+  </div>
+
+  <!-- ═══════ TAB KALKULATOR ═══════ -->
+  <div class="pnl on" id="tab-kalkulator">
+
+    <!-- INFO PRODUK -->
+    <div class="card">
+      <div class="ch"><div class="ci">🏷️</div><div><div class="ct">Info Produk</div><div class="cs">Harga jual, diskon, modal & jumlah pesanan</div></div></div>
+      <div class="g2">
+        <div class="f"><label>Harga Jual</label><div class="pfx"><input type="number" id="price" value="100000" min="0" oninput="calc()"></div></div>
+        <div class="f"><label>Diskon Seller (Rp)</label><div class="pfx"><input type="number" id="disc" value="0" min="0" oninput="calc()"></div></div>
+        <div class="f"><label>Harga Modal / HPP</label><div class="pfx"><input type="number" id="hpp" value="60000" min="0" oninput="calc()"></div></div>
+        <div class="f"><label>Jumlah Unit / Pesanan</label><input type="number" id="qty" value="1" min="1" oninput="calc()"></div>
+      </div>
+
+      <!-- KATEGORI PRODUK -->
+      <div class="f" style="margin-top:6px">
+        <label>Cari & Pilih Kategori Produk <span id="sel-cat-name" style="font-size:11px;font-weight:700;color:var(--g2);text-transform:none;margin-left:4px"></span></label>
+        <div class="search-wrap"><input type="text" id="cat-search" placeholder="Cari produk... (contoh: parfum, baju, hp, susu)" oninput="filterCat()"></div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+
+      <div class="f" style="margin-top:10px">
+        <label>Tipe Toko</label>
+        <select id="seller" onchange="calc()">
+          <option value="nonstar">Non-Star (min. 50 pesanan selesai)</option>
+          <option value="star">Penjual Star / Star+</option>
+          <option value="mall">Shopee Mall (Official Brand)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PROGRAM & LAYANAN -->
+    <div class="card">
+      <div class="ch"><div class="ci">🎯</div><div><div class="ct">Program & Layanan Tambahan</div><div class="cs">Toggle ON untuk program yang kamu ikuti</div></div></div>
+
+      <!-- GOE -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Gratis Ongkir XTRA (GOE) <span class="bdg bdg-o">OPSIONAL</span><span class="bdg bdg-r">NAIK MEI 2026</span></div>
+          <div class="tog-sub">8% ukuran biasa / 9.5% ukuran khusus — tingkatkan visibilitas & konversi</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="goe" onchange="xpand('goe-p',this);calc()" checked><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="goe-p">
+        <p style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px">Pilih ukuran produk (berlaku 2 Mei 2026):</p>
+        <div class="rg">
+          <label class="ro"><input type="radio" name="gsz" value="0.08,40000" checked onchange="calc()"> Ukuran Biasa — berat &lt;5kg, maks 60cm/sisi → <strong>8% maks Rp 40.000</strong></label>
+          <label class="ro"><input type="radio" name="gsz" value="0.095,60000" onchange="calc()"> Ukuran Khusus — berat ≥5kg atau dimensi besar → <strong>9.5% maks Rp 60.000</strong></label>
+        </div>
+      </div>
+
+      <!-- ADS -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Shopee Ads (Iklan) <span class="bdg bdg-o">OPSIONAL</span></div>
+          <div class="tog-sub">Iklan ≥3% GMV → diskon GOE 2.5%. Iklan 0.5–2.9% → diskon GOE 1.5%</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="ads" onchange="xpand('ads-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="ads-p" style="display:none">
+        <div class="f"><label>% Biaya Iklan dari Total Penjualan</label><input type="number" id="adspct" value="3" min="0" max="50" step="0.5" oninput="calc()"></div>
+        <p id="ads-note" style="font-size:12px;font-weight:700;color:var(--g3);margin-top:2px"></p>
+      </div>
+
+      <!-- PRE ORDER -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Pre-Order <span class="bdg bdg-r">+3%/UNIT JAN 2026</span></div>
+          <div class="tog-sub">Dikecualikan: aksesoris fashion, hobi & koleksi, koper, olahraga, perlengkapan rumah, tiket/voucher, produk baru ≤30 hari, produk dibeli via Shopee Live</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="po" onchange="calc()"><span class="sw-t"></span></label></div>
+      </div>
+
+      <!-- SPAYLATER -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">SPayLater Xtra 0% <span class="bdg bdg-o">OPSIONAL</span></div>
+          <div class="tog-sub">Seller tanggung bunga cicilan: tenor 3 bln +2.5% / tenor 6 bln +4%</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="spl" onchange="xpand('spl-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="spl-p" style="display:none">
+        <div class="rg">
+          <label class="ro"><input type="radio" name="spt" value="0.025" checked onchange="calc()"> Tenor 3 bulan → <strong>+2.5%</strong></label>
+          <label class="ro"><input type="radio" name="spt" value="0.04" onchange="calc()"> Tenor 6 bulan → <strong>+4%</strong></label>
+        </div>
+      </div>
+
+      <!-- FLASH SALE -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Flash Sale / Campaign Shopee <span class="bdg bdg-o">OPSIONAL</span></div>
+          <div class="tog-sub">Diskon tambahan yang ditanggung seller untuk masuk Flash Sale / Campaign</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="fs" onchange="xpand('fs-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="fs-p" style="display:none">
+        <div class="f"><label>Tambahan Diskon Flash Sale (%)</label><input type="number" id="fspct" value="10" min="0" max="90" oninput="calc()"></div>
+      </div>
+
+      <!-- VOUCHER -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Voucher Toko / Diskon Seller <span class="bdg bdg-o">OPSIONAL</span></div>
+          <div class="tog-sub">Voucher nominal tetap yang sepenuhnya ditanggung seller</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="vc" onchange="xpand('vc-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="vc-p" style="display:none">
+        <div class="f"><label>Nominal Voucher (Rp)</label><div class="pfx"><input type="number" id="vcamt" value="5000" min="0" oninput="calc()"></div></div>
+      </div>
+
+      <!-- RETUR -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Subsidi Retur Barang <span class="bdg bdg-r">BERLAKU JUN 2026</span></div>
+          <div class="tog-sub">Seller tanggung maks Rp 5.000/arah → total Rp 10.000 (pulang-pergi per retur)</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="rt" onchange="calc()"><span class="sw-t"></span></label></div>
+      </div>
+
+      <!-- AFILIASI -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Program Afiliasi Shopee <span class="bdg bdg-o">OPSIONAL</span></div>
+          <div class="tog-sub">Komisi afiliasi ditanggung seller — biasanya 3–10% tergantung kategori</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="af" onchange="xpand('af-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="af-p" style="display:none">
+        <div class="f"><label>% Komisi Afiliasi dari Harga Netto</label><input type="number" id="afpct" value="5" min="0" max="20" step="0.5" oninput="calc()"></div>
+      </div>
+
+      <!-- PACKAGING -->
+      <div class="tog-row">
+        <div class="tog-info">
+          <div class="tog-name">Biaya Packaging / Pengemasan</div>
+          <div class="tog-sub">Dus, bubble wrap, pita, sticker, plastik — masuk perhitungan profit, bukan potongan Shopee</div>
+        </div>
+        <div class="tog-r"><label class="sw"><input type="checkbox" id="pk" onchange="xpand('pk-p',this);calc()"><span class="sw-t"></span></label></div>
+      </div>
+      <div class="spnl" id="pk-p" style="display:none">
+        <div class="f"><label>Biaya Packaging per Order (Rp)</label><div class="pfx"><input type="number" id="pkamt" value="3000" min="0" oninput="calc()"></div></div>
+      </div>
+    </div>
+
+    <!-- HASIL PERHITUNGAN -->
+    <div class="res-box">
+      <div class="res-title">📊 Hasil Perhitungan Real-time</div>
+      <div class="m4">
+        <div class="mc"><div class="ml">Harga Jual</div><div class="mv" id="r-price">Rp 0</div></div>
+        <div class="mc dng"><div class="ml">Total Potongan Shopee</div><div class="mv red" id="r-fee">Rp 0</div></div>
+        <div class="mc hl"><div class="ml">Diterima Bersih</div><div class="mv grn" id="r-net">Rp 0</div></div>
+        <div class="mc" id="r-profit-mc"><div class="ml">Keuntungan Bersih</div><div class="mv" id="r-profit">Rp 0</div></div>
+      </div>
+      <div class="mtr-wrap">
+        <div class="mtr-lbl"><span>0%</span><span id="r-margin-lbl" style="color:rgba(255,255,255,.7);font-weight:700">Margin: 0%</span><span>50%+</span></div>
+        <div class="mtr-bar"><div class="mtr-fill" style="width:100%"></div><div class="mtr-ptr" id="r-ptr" style="left:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- RINCIAN -->
+    <div class="bk">
+      <div class="bk-hdr"><span class="bk-ht">📋 Rincian Potongan Lengkap</span><span style="font-size:11px;color:var(--muted)" id="bk-unit">per 1 unit</span></div>
+      <div id="bk-rows"></div>
+    </div>
+
+    <!-- ANALISIS PROFIT -->
+    <div class="card">
+      <div class="ch"><div class="ci">💰</div><div><div class="ct">Analisis Profit & HPP</div><div class="cs">Termasuk modal, packaging & persentase biaya</div></div></div>
+      <div id="hpp-box"></div>
+    </div>
+
+    <!-- RE-PRICING -->
+    <div class="reprice">
+      <div class="reprice-title">🔁 Rumus Re-Pricing — Harga Jual Ideal</div>
+      <div class="rp-grid" id="rp-grid"></div>
+      <p style="font-size:11px;color:rgba(255,255,255,.4);margin-top:12px;position:relative;z-index:1">Formula: Harga Jual Ideal = (HPP + Target Profit) ÷ (1 − % Total Potongan)</p>
+    </div>
+
+    <!-- TIPS -->
+    <div id="tips-box" style="background:var(--card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm)"></div>
+
+  </div>
+
+  <!-- ═══════ TAB KATEGORI ═══════ -->
+  <div class="pnl" id="tab-kategori">
+    <div class="card">
+      <div class="ch"><div class="ci">📋</div><div><div class="ct">Tabel Biaya Admin per Kategori — Resmi 2026</div><div class="cs">Berlaku mulai 1 Januari 2026 untuk Non-Star, Star, Star+</div></div></div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Kat.</th><th>Produk / Sub-Kategori</th><th>Contoh Produk</th><th>Biaya Admin</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="bdg bdg-r">A</span></td>
+              <td><strong>Fashion & FMCG & Lifestyle</strong><br>Pakaian pria/wanita, pakaian muslim, kaus kaki, tas duffel, perlengkapan bayi inflatable, hand sanitizer, snack, bahan makanan kering, makanan & minuman, perlengkapan rumah, furnitur, alat masak, dekorasi rumah, mainan anak</td>
+              <td>Baju, Gamis, Kaos, Celana, Sandal, Makanan Ringan, Minuman, Perabot, Mainan</td>
+              <td><span class="pct pct-hi">10%</span></td>
+            </tr>
+            <tr>
+              <td><span class="bdg" style="background:#fff3cd;color:#7c2d12">B</span></td>
+              <td><strong>Aksesoris Fashion, Jam Tangan, Tas, Perawatan Diri & Kulit</strong><br>Aksesoris fashion, jam tangan, tas pria/wanita, tas ransel, produk perawatan diri, perawatan kulit, kosmetik, parfum, makeup, popok, fashion bayi-anak, olahraga & outdoor tertentu, elektronik umum tertentu (audio, gaming aksesoris)</td>
+              <td><strong>Parfum, Skincare, Lip Cream, Toner, Jam Tangan, Dompet, Ransel, Tas Wanita, Popok</strong></td>
+              <td><span class="pct pct-mid">9% – 9.5%</span></td>
+            </tr>
+            <tr>
+              <td><span class="bdg" style="background:var(--y5);color:var(--y1)">C</span></td>
+              <td><strong>Perlengkapan Bayi & Suplemen Kesehatan</strong><br>Susu formula, makanan bayi non-vitamin, produk bayi-anak tertentu, vitamin & suplemen bayi, suplemen kesehatan dewasa, obat-obatan tertentu, alat kesehatan</td>
+              <td>Susu Formula, MPASI, Vitamin Bayi, Suplemen Dewasa, Minyak Ikan, Multivitamin</td>
+              <td><span class="pct pct-mid">6.5% – 6.75%</span></td>
+            </tr>
+            <tr>
+              <td><span class="bdg bdg-g">D</span></td>
+              <td><strong>Elektronik (HP, Laptop, Gadget, Kamera)</strong><br>Handphone, smartphone, laptop, tablet, kamera mirrorless/DSLR, drone, komputer, monitor, audio hifi, TV, konsol gaming, komponen PC</td>
+              <td>iPhone, Samsung Galaxy, MacBook, iPad, Canon EOS, PlayStation, TV OLED, Speaker Hifi</td>
+              <td><span class="pct pct-lo">5.25%</span></td>
+            </tr>
+            <tr>
+              <td><span class="bdg" style="background:#e0f2fe;color:#075985">E</span></td>
+              <td><strong>Logam Mulia & Perhiasan Berharga</strong><br>Emas batangan, perak batangan, perhiasan emas, berlian, permata, cincin/kalung emas</td>
+              <td>Emas Antam, Perak Batangan, Cincin Berlian, Kalung Emas</td>
+              <td><span class="pct pct-xlo">4.25%</span></td>
+            </tr>
+            <tr>
+              <td><span class="bdg" style="background:#f3e8ff;color:#581c87">K</span></td>
+              <td><strong>Kategori Khusus — E-Money & Voucher Digital</strong><br>GoPay, OVO, Dana, ShopeePay, voucher game, tiket event, tiket bioskop, top-up aplikasi</td>
+              <td>Top-up GoPay, Voucher Grab, Tiket Konser, Top-up Mobile Legends</td>
+              <td><span class="pct pct-xlo">2.5%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="disc">⚠️ <strong>Catatan:</strong> Biaya di atas merupakan tarif umum untuk Non-Star, Star & Star+. Shopee Mall memiliki struktur berbeda. Sub-kategori spesifik bisa berbeda — selalu cek di <strong>Seller Centre → Kebijakan Biaya</strong> atau <strong>seller.shopee.co.id/edu</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ci">🛍️</div><div><div class="ct">Shopee Mall — Biaya Admin Khusus</div><div class="cs">Berbeda dari Non-Star/Star</div></div></div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Kategori</th><th>Jenis Produk</th><th>Biaya Admin Mall</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bdg bdg-r">A</span></td><td>Fashion, FMCG, Lifestyle</td><td><span class="pct pct-hi">10.2%</span></td></tr>
+            <tr><td><span class="bdg" style="background:#fff3cd;color:#7c2d12">B</span></td><td>Aksesoris, Tas, Perawatan Kulit, Parfum</td><td><span class="pct pct-hi">9.7%</span></td></tr>
+            <tr><td><span class="bdg" style="background:var(--y5);color:var(--y1)">C</span></td><td>Susu Formula, Suplemen</td><td><span class="pct pct-mid">7.2%</span></td></tr>
+            <tr><td><span class="bdg bdg-g">D</span></td><td>Elektronik, HP, Laptop</td><td><span class="pct pct-lo">6.2%</span></td></tr>
+            <tr><td><span class="bdg" style="background:#e0f2fe;color:#075985">E</span></td><td>Logam Mulia, Perhiasan</td><td><span class="pct pct-lo">5.2%</span></td></tr>
+            <tr><td><span class="bdg" style="background:#f3e8ff;color:#581c87">F</span></td><td>Kategori F (tertentu)</td><td><span class="pct pct-xlo">3.2%</span></td></tr>
+            <tr><td><span class="bdg" style="background:#f3e8ff;color:#581c87">G</span></td><td>E-Money, Voucher Digital</td><td><span class="pct pct-xlo">2.5%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ci">🚚</div><div><div class="ct">Biaya GOE XTRA — Update 2 Mei 2026</div><div class="cs">Program opsional, seller tanggung sebagian ongkir</div></div></div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Ukuran Produk</th><th>Batas Ukuran/Berat</th><th>Biaya Layanan</th><th>Maks/Produk</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ukuran Biasa</strong></td><td>Berat &lt;5kg, maks 60cm/sisi, volume ≤20.000cm³</td><td><span class="pct pct-mid">8%</span></td><td><strong style="font-family:'JetBrains Mono',monospace">Rp 40.000</strong></td></tr>
+            <tr><td><strong>Ukuran Khusus</strong></td><td>Berat ≥5kg, dimensi &gt;60cm, atau volume &gt;20.000cm³</td><td><span class="pct pct-hi">9.5%</span></td><td><strong style="font-family:'JetBrains Mono',monospace">Rp 60.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">💡 Diskon: Iklan bersih ≥3% GMV → GOE turun ±2.5% | Iklan 0.5–2.9% → GOE turun ±1.5%</p>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ci">💸</div><div><div class="ct">Semua Komponen Biaya 2026</div></div></div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Komponen</th><th>Besaran</th><th>Sifat</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Biaya Admin</strong></td><td>2.5%–10% dari harga netto</td><td><span class="bdg bdg-w">WAJIB</span></td></tr>
+            <tr><td><strong>Biaya Proses Pesanan</strong></td><td>Rp 1.250 flat per transaksi</td><td><span class="bdg bdg-w">WAJIB</span></td></tr>
+            <tr><td><strong>GOE XTRA</strong></td><td>8% / 9.5% dari harga netto</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>Shopee Ads</strong></td><td>Budget bebas seller (% dari GMV)</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>Pre-Order</strong></td><td>+3% per kuantitas produk</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>SPayLater 3 bln</strong></td><td>+2.5% dari total penjualan</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>SPayLater 6 bln</strong></td><td>+4% dari total penjualan</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>Komisi Afiliasi</strong></td><td>3%–10% tergantung kategori</td><td><span class="bdg bdg-o">OPSIONAL</span></td></tr>
+            <tr><td><strong>Subsidi Retur</strong></td><td>Maks Rp 10.000 per retur</td><td><span class="bdg bdg-r">BERLAKU JUN 2026</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB PANDUAN ═══════ -->
+  <div class="pnl" id="tab-panduan">
+    <div class="card">
+      <div class="ch"><div class="ci">📖</div><div><div class="ct">Cara Pakai Kalkulator</div></div></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">1</div>
+          <div><strong>Isi harga & modal produk</strong><p style="font-size:12px;color:var(--muted);margin-top:2px">Masukkan harga jual ke buyer, diskon yang kamu beri (jika ada), dan HPP produk kamu.</p></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">2</div>
+          <div><strong>Cari & klik kategori produkmu</strong><p style="font-size:12px;color:var(--muted);margin-top:2px">Ketik nama produk di kotak pencarian atau scroll dan pilih kategori yang sesuai. Contoh: ketik "parfum" → pilih Kategori B (9%–9.5%).</p></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">3</div>
+          <div><strong>Toggle program yang kamu ikuti</strong><p style="font-size:12px;color:var(--muted);margin-top:2px">Aktifkan GOE, Ads, SPayLater, dll sesuai program aktif tokomu. Kalau tidak ikut, biarkan OFF.</p></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">4</div>
+          <div><strong>Baca hasil dan tips otomatis</strong><p style="font-size:12px;color:var(--muted);margin-top:2px">Lihat total potongan, diterima bersih, margin, dan saran re-pricing otomatis.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">📐</div><div><div class="ct">Rumus Perhitungan</div></div></div>
+      <div style="background:var(--g8);border-radius:var(--r);padding:14px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;border:1px solid var(--border)">
+        <div style="color:var(--subtle)">// Harga netto</div>
+        <div>Netto = Harga Jual − Diskon Seller</div><br>
+        <div style="color:var(--subtle)">// Biaya admin</div>
+        <div>Admin = Netto × % Kategori</div><br>
+        <div style="color:var(--subtle)">// Total potongan Shopee</div>
+        <div>Total = Admin + Rp1.250 + GOE + Ads + PO + SPL + ...</div><br>
+        <div style="color:var(--subtle)">// Pendapatan bersih</div>
+        <div>Net = Harga Jual − Total Potongan</div><br>
+        <div style="color:var(--subtle)">// Profit</div>
+        <div>Profit = Net − HPP − Packaging</div><br>
+        <div style="color:var(--subtle)">// Harga Jual Ideal (Re-Pricing)</div>
+        <div>HJI = (HPP + Target Profit) ÷ (1 − %Potongan)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">💡</div><div><div class="ct">Tips Seller</div></div></div>
+      <div style="border:1px solid var(--border);border-radius:var(--rl);overflow:hidden">
+        <div class="tip tip-g"><span class="tip-ic">✅</span><div>Aktifkan Ads ≥3% dari GMV untuk dapat <strong>diskon GOE 2.5%</strong>. Sering lebih hemat dari biaya iklan itu sendiri.</div></div>
+        <div class="tip tip-g"><span class="tip-ic">📦</span><div>Optimalkan packaging agar produk tidak masuk kategori "Ukuran Khusus" — biaya GOE 9.5% vs 8%.</div></div>
+        <div class="tip tip-y"><span class="tip-ic">⚡</span><div>Flash Sale meningkatkan volume tapi hitung margin dulu — pastikan tidak rugi meski harga dipotong lagi.</div></div>
+        <div class="tip tip-y"><span class="tip-ic">🔄</span><div>Pre-Order kena +3% sejak Jan 2026. Cek apakah produkmu masuk kategori <strong>dikecualikan</strong> dari biaya ini.</div></div>
+        <div class="tip tip-r"><span class="tip-ic">🚨</span><div>Margin di bawah 15% sangat berisiko — satu retur saja bisa membuat order tersebut rugi total.</div></div>
+        <div class="tip tip-b"><span class="tip-ic">🛡️</span><div>Siapkan buffer retur — mulai Juni 2026 seller tanggung Rp 10.000 per retur. Masukkan ke kalkulasi HPP kamu.</div></div>
+        <div class="tip tip-g"><span class="tip-ic">🎯</span><div>Gunakan rumus re-pricing di kalkulator untuk tentukan harga jual yang <strong>menjamin profit tidak tergerus biaya.</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB CHANGELOG ═══════ -->
+  <div class="pnl" id="tab-changelog">
+    <div class="card">
+      <div class="ch"><div class="ci">🔔</div><div><div class="ct">Log Update Kebijakan Biaya Shopee</div><div class="cs">Sumber: seller.shopee.co.id/edu (resmi)</div></div></div>
+      <div>
+        <div class="cl">
+          <div class="cl-d">JUN 2026</div>
+          <div><div class="cl-t">Kebijakan Baru — Subsidi Biaya Retur</div><div class="cl-b">Berlaku 1 Juni 2026: seller ikut menanggung biaya retur maks Rp 5.000/arah, total Rp 10.000 untuk pulang-pergi satu transaksi retur. Dihitung otomatis di sistem Shopee.</div></div>
+        </div>
+        <div class="cl">
+          <div class="cl-d">MEI 2026</div>
+          <div><div class="cl-t">Kenaikan Biaya GOE XTRA (2 Mei 2026)</div><div class="cl-b">Sistem GOE berubah menjadi 2 tier: ukuran biasa 8% (maks Rp40.000) dan ukuran khusus 9.5% (maks Rp60.000). Sebelumnya tarif tunggal 6%. Seller aktif beriklan dapat insentif diskon.</div></div>
+        </div>
+        <div class="cl">
+          <div class="cl-d">MEI 2026</div>
+          <div><div class="cl-t">Perubahan Sistem Iklan GMV Max (7 Mei 2026)</div><div class="cl-b">Shopee mengubah mekanisme iklan GMV Max. Seller perlu cek ulang strategi iklan di Seller Centre dan sesuaikan dengan kebijakan baru agar performa tidak turun.</div></div>
+        </div>
+        <div class="cl">
+          <div class="cl-d">JAN 2026</div>
+          <div><div class="cl-t">Kenaikan Biaya Admin + Berlaku Biaya Pre-Order</div><div class="cl-b">Biaya admin naik signifikan mulai 1 Jan 2026: Kat A naik ke 10%, Kat B ke 9–9.5%, Kat C ke 6.5–6.75%, Kat D ke 5.25%, Kat E ke 4.25%. Pre-order kena biaya tambahan 3%/unit (dikecualikan: aksesoris fashion, hobi, olahraga, perlengkapan rumah, tiket/voucher, produk baru ≤30 hari, produk via Shopee Live).</div></div>
+        </div>
+        <div class="cl">
+          <div class="cl-d">JAN 2026</div>
+          <div><div class="cl-t">Perubahan Biaya SPayLater Xtra 0%</div><div class="cl-b">Tenor 3 bulan naik ke 2.5% (sebelumnya 1.5%). Tenor 6 bulan jadi 4.0%. Berlaku untuk semua pesanan baru sejak 1 Jan 2026.</div></div>
+        </div>
+        <div class="cl">
+          <div class="cl-d">JUL 2025</div>
+          <div><div class="cl-t">Penerapan Biaya Proses Pesanan Rp 1.250</div><div class="cl-b">Shopee menerapkan biaya proses pesanan flat Rp 1.250 per transaksi selesai, berlaku untuk semua tipe toko. Tetap berlaku di 2026.</div></div>
+        </div>
+      </div>
+      <div class="disc">⚠️ Biaya dapat berubah sewaktu-waktu. Selalu verifikasi ke <strong>seller.shopee.co.id/edu</strong> atau Seller Centre untuk info terbaru. Kalkulator ini dibuat semaksimal mungkin sesuai kebijakan resmi yang tersedia publik.</div>
+    </div>
+  </div>
+
+</div><!-- /body -->
+
+<script>
+// ═══ DATA KATEGORI LENGKAP — SESUAI DATA RESMI SHOPEE 2026 ═══
+// Label warna: F=fashion, M=fmcg, E=elektronik, L=lifestyle
+// Rate = Non-Star/Star/Star+, mallRate = Shopee Mall
+const CATS = [
+
+// ════════════════════════════════
+// FASHION
+// ════════════════════════════════
+
+// Aksesoris Fashion 9%
+{id:'f01',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Aksesoris Rambut',sub:'Bando & Bandana, Ikat Rambut, Pita & Scrunchie, Jepitan & Pin Rambut, Rambut Palsu & Extension, Hiasan Kepala, Tiara & Mahkota Bunga',tags:'bando bandana ikat rambut jepitan rambut palsu tiara hiasan kepala aksesoris rambut'},
+{id:'f02',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Aksesoris Fashion — Anting, Cincin, Gelang, Kalung',sub:'Anting, Cincin, Gelang Kaki, Gelang Tangan & Bangle, Kalung, Set & Paket Aksesoris, Syal & Selendang, Dasi, Ikat Pinggang',tags:'anting cincin gelang kalung syal selendang dasi ikat pinggang aksesoris fashion'},
+{id:'f03',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Topi & Kacamata Fashion',sub:'Topi, Kacamata Hitam, Frame & Lensa Kacamata, Tempat Kacamata & Aksesoris, Sarung Tangan',tags:'topi kacamata hitam frame lensa sarung tangan fashion'},
+{id:'f04',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.0995,name:'Bros, Pin, Liontin & Aksesoris Tambahan',sub:'Bros & Pin, Bordir, Liontin, Kancing Manset, Tato Temporer, Sapu Tangan',tags:'bros pin liontin kancing manset tato temporer sapu tangan'},
+{id:'f05',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0770,name:'Masker (Aksesoris Fashion)',sub:'Masker fashion, masker kain, masker non-medis',tags:'masker fashion kain'},
+
+// Logam Mulia & Perhiasan
+{id:'f06',grp:'Fashion',lbl:'4.25%',rate:0.0425,mallRate:0.0320,name:'Logam Mulia & Perhiasan Berharga',sub:'Platinum & Emas, Perak, Berlian, Permata, Logam Mulia Lainnya, Kalung Emas, Gelang Emas, Cincin Berlian, Anting Berlian, Set Perhiasan',tags:'logam mulia emas perak berlian permata platinum perhiasan kalung gelang cincin anting'},
+
+// Fashion Bayi & Anak 9%
+{id:'f07',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Pakaian Anak Laki-Laki',sub:'Kostum, Pakaian Dalam, Pakaian Tidur, Baju Renang, Kaos, Kaos Polo, Kemeja, Jaket, Hoodie, Jeans, Celana, Celana Pendek, Overall, Jas & Setelan',tags:'baju anak laki celana kaos kemeja jaket hoodie jeans kostum'},
+{id:'f08',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Pakaian Anak Perempuan',sub:'Kostum, Pakaian Dalam, Baju Tidur, Baju Renang, Kaos, Kemeja & Blouse, Jaket, Hoodie, Jeans, Rok, Legging, Romper, Jumpsuit, Dress',tags:'baju anak perempuan dress rok legging jumpsuit romper kaos blouse'},
+{id:'f09',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Pakaian Bayi',sub:'Outerwear, Dress, Celana Panjang & Legging, Baju Tidur, Atasan, Bodysuit & Jumper, Set, Baju Renang, Pakaian Bayi',tags:'pakaian bayi baju bayi bodysuit jumper dress celana bayi'},
+{id:'f10',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Sepatu Anak & Bayi',sub:'Sepatu Boot, Sandal, Sepatu Sneaker, Flip Flop, Sepatu Formal, Loafers, Sepatu Bayi',tags:'sepatu anak sandal boot sneaker flip flop sepatu bayi'},
+{id:'f11',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Aksesoris Bayi & Anak — Tas, Jam, Topi',sub:'Ransel, Tas Selempang & Bahu, Tas Troli, Dompet, Jam Tangan Anak, Topi, Kacamata, Aksesoris Rambut, Ikat Pinggang, Kaos Kaki, Syal, Jas Hujan',tags:'tas ransel jam tangan anak topi kacamata ikat pinggang kaos kaki syal jas hujan bayi'},
+{id:'f12',grp:'Fashion',lbl:'4.25%',rate:0.0425,mallRate:0.0995,name:'Perhiasan Anak (Gelang, Anting, Kalung, Cincin Anak)',sub:'Gelang, Anting, Kalung, Cincin Anak — Perhiasan Lainnya Anak',tags:'perhiasan anak gelang anting kalung cincin'},
+
+// Fashion Muslim
+{id:'f13',grp:'Fashion',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Baju Renang Muslim & Olahraga Muslim',sub:'Baju Olahraga Muslim, Baju Renang Muslim',tags:'baju renang muslim olahraga muslim hijab sport'},
+{id:'f14',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Gamis, Abaya, Hijab, Baju Muslim Wanita',sub:'Khimar, Hijab Instan, Hijab Segi Empat, Pashmina, Ciput, Gamis, Abaya, Dress Menyusui, Kaftan, Baju Kelelawar, Baju Kurung, Set Baju Muslim, Tunik, Kemeja, Blus Muslim',tags:'gamis abaya hijab khimar pashmina ciput kaftan baju kurung muslim wanita tunik'},
+{id:'f15',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Baju Koko, Sarung, Gamis Pria, Pakaian Muslim Pria',sub:'Atasan Muslim Pria, Gamis Pria, Celana, Sarung, Baju Melayu',tags:'baju koko sarung gamis pria baju melayu muslim pria'},
+{id:'f16',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Mukena & Perlengkapan Sholat',sub:'Set Perlengkapan Sholat, Sajadah, Peci, Songkok & Kopiah, Mukena, Mukena Travel',tags:'mukena sajadah peci songkok kopiah perlengkapan sholat ibadah'},
+{id:'f17',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Pakaian Muslim Anak',sub:'Mukena Anak, Hijab Anak, Pakaian & Set Muslim Anak, Baju Muslim Anak Perempuan & Laki-Laki',tags:'baju muslim anak mukena anak hijab anak koko anak'},
+{id:'f18',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Rompi, Jaket, Cardigan Muslim (Outerwear Muslim)',sub:'Rompi, Jaket, Mantel, Cardigan Muslim',tags:'rompi jaket cardigan mantel muslim outerwear'},
+
+// Jam Tangan 9%
+{id:'f19',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Jam Tangan Pria & Wanita',sub:'Jam Tangan Pria, Jam Tangan Wanita, Jam Tangan Couple, Aksesoris Jam Tangan (Strap, Kotak Jam, Baterai)',tags:'jam tangan pria wanita couple strap arloji wrist watch'},
+
+// Koper & Tas Travel
+{id:'f20',grp:'Fashion',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Tas Duffel & Tas Gym',sub:'Tas Duffel, Tas Gym — masuk Kategori 10% bukan 9%',tags:'tas duffel gym travel bag'},
+{id:'f21',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Koper & Aksesoris Travel',sub:'Koper, Tas Serut, Tas Lipat, Tas Travel Lainnya, Passport Cover, Organizer Travel, Pelindung Koper, Tag Koper, Gembok Koper, Bantal Leher',tags:'koper travel aksesoris passport cover organizer pelindung koper tag koper'},
+
+// Pakaian Pria
+{id:'f22',grp:'Fashion',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Kaos Kaki Pria',sub:'Kaos Kaki Pria',tags:'kaos kaki pria socks'},
+{id:'f23',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Atasan Pria — Kemeja, Kaos, Polo',sub:'Kemeja, Kaos Polo, Kaos, Tanktop, Atasan Pria Lainnya',tags:'kemeja kaos polo tanktop atasan pria shirt'},
+{id:'f24',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Celana Pria — Jeans, Panjang, Pendek, Cargo',sub:'Celana Panjang, Cargo, Jogger, Celana Panjang Jeans, Celana Pendek Pria',tags:'celana pria jeans cargo jogger panjang pendek'},
+{id:'f25',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Hoodie, Sweatshirt, Sweater & Cardigan Pria',sub:'Hoodie, Sweatshirt, Sweater & Cardigan Pria',tags:'hoodie sweatshirt sweater cardigan pria'},
+{id:'f26',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Jaket, Mantel & Rompi Pria',sub:'Jaket, Rompi, Jaket & Mantel Musim Dingin, Jaket Pria Lainnya',tags:'jaket mantel rompi pria outerwear coat'},
+{id:'f27',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Jas Formal, Blazer, Set Pakaian Pria',sub:'Set Jas Formal, Jas & Blazer Formal, Celana Formal, Rompi Formal, Kostum, Pakaian Kerja, Pakaian Tradisional, Set Pakaian Pria',tags:'jas blazer formal set setelan pria kostum pakaian kerja tradisional'},
+{id:'f28',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Pakaian Dalam, Pakaian Tidur Pria',sub:'Celana Dalam, Kaos Dalam, Pakaian Dalam Termal, Pakaian Tidur, Piyama Pria',tags:'pakaian dalam pria celana dalam kaos dalam piyama tidur'},
+
+// Pakaian Wanita
+{id:'f29',grp:'Fashion',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Kaos Kaki & Stocking Wanita',sub:'Kaos Kaki Wanita, Stocking, Kaos Kaki & Stocking Lainnya',tags:'kaos kaki wanita stocking socks'},
+{id:'f30',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Atasan Wanita — Kaos, Kemeja, Blouse, Bodysuit',sub:'Tanktop & Kamisol, Kemben, Kaos, Kemeja & Blouse, Kaus Polo, Bodysuit, Atasan Wanita Lainnya',tags:'kaos wanita kemeja blouse bodysuit tanktop kamisol kemben atasan'},
+{id:'f31',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Dress, Rok, Jumpsuit, Playsuit Wanita',sub:'Dress, Rok, Jumpsuit, Playsuit, Overall, Wedding Dress',tags:'dress rok jumpsuit playsuit overall wedding dress wanita'},
+{id:'f32',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Celana Wanita — Jeans, Legging, Panjang, Pendek',sub:'Celana Jeans Wanita, Legging & Tregging, Celana Panjang, Celana Pendek, Rok Celana',tags:'celana wanita jeans legging tregging panjang pendek rok celana'},
+{id:'f33',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Hoodie, Sweater, Jaket, Blazer Wanita',sub:'Hoodie, Sweatshirt, Sweater & Cardigan, Jaket, Mantel, Cape, Blazer, Rompi Wanita',tags:'hoodie sweater cardigan jaket blazer cape mantel rompi wanita'},
+{id:'f34',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Baju Hamil, Menyusui & Pakaian Dalam Wanita',sub:'Bra Menyusui, Dress Hamil, Atasan Hamil, Set Baju Hamil, Bra, Celana Dalam, Lingerie, Korset, Pakaian Tidur & Piyama Wanita',tags:'bra menyusui hamil lingerie korset pakaian dalam wanita piyama daster'},
+{id:'f35',grp:'Fashion',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Kain — Batik, Kebaya, Pakaian Tradisional Wanita',sub:'Batik, Kebaya, Katun, Wol, Sutra, Satin, Denim, Songket, Set Pakaian Keluarga, Set Couple',tags:'batik kebaya kain tradisional songket sutra denim set couple keluarga'},
+
+// Sepatu Pria & Wanita 9%
+{id:'f36',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Sepatu Pria — Sneakers, Boots, Oxford, Loafer, Sandal',sub:'Sneakers, Boot Fashion, Safety Boot, Loafer, Oxford, Sandal Jepit, Sandal Slide, Slip-On & Mules, Aksesoris Sepatu',tags:'sepatu pria sneakers boots oxford loafer sandal slip on aksesoris sepatu'},
+{id:'f37',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Sepatu Wanita — Heels, Sneakers, Boots, Wedges, Flat',sub:'Heels, Sneakers, Boot Fashion, Sandal, Flat & Ballerina, Loafer, Mules, Wedges, Aksesoris Sepatu Wanita',tags:'sepatu wanita heels sneakers boots sandal flat ballerina loafer mules wedges'},
+
+// Tas Pria & Wanita 9%
+{id:'f38',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Tas Pria — Ransel, Selempang, Laptop, Kerja, Dompet',sub:'Ransel Pria, Tas Selempang & Bahu Pria, Tas Kerja, Tas Laptop, Tas Pinggang, Clutch Pria, Tote Bag, Dompet Pria',tags:'tas ransel pria selempang laptop kerja pinggang dompet clutch tote'},
+{id:'f39',grp:'Fashion',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Tas Wanita — Ransel, Clutch, Tote, Selempang, Dompet',sub:'Ransel Wanita, Clutch, Dompet Wanita, Tas Selempang & Bahu, Top Handle Bag, Tote Bag, Tas Pinggang, Aksesoris Tas',tags:'tas wanita ransel clutch tote selempang top handle dompet pinggang aksesoris tas'},
+
+// ════════════════════════════════
+// FMCG — IBU & BAYI
+// ════════════════════════════════
+{id:'m01',grp:'FMCG - Ibu & Bayi',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Mainan Inflatable & Perosotan Bayi',sub:'Inflatable, Perosotan, Kolam Renang Bayi',tags:'inflatable perosotan kolam renang bayi mainan'},
+{id:'m02',grp:'FMCG - Ibu & Bayi',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Keamanan Bayi & Perlengkapan Ibu Hamil',sub:'Baby Monitor, Kelambu, Bumper, Pelindung Sudut, Pagar Bayi, Penyangga Perut, Bantal Ibu Hamil, Susu Ibu Hamil, Vitamin Ibu Hamil, Gendongan, Stroller, Car Seat',tags:'keamanan bayi monitor kelambu pagar pelindung ibu hamil stroller car seat gendongan'},
+{id:'m03',grp:'FMCG - Ibu & Bayi',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Mainan Balok, Puzzle, Slime & Squishy',sub:'Mainan Balok, Puzzle, Mainan Slime & Squishy',tags:'mainan balok puzzle slime squishy anak'},
+{id:'m04',grp:'FMCG - Ibu & Bayi',lbl:'9%',rate:0.09,mallRate:0.0995,name:'Popok & Pispot Bayi',sub:'Popok Sekali Pakai, Popok Kain & Aksesoris, Perlak, Pispot',tags:'popok sekali pakai kain perlak pispot diapers'},
+{id:'m05',grp:'FMCG - Ibu & Bayi',lbl:'8.25%',rate:0.0825,mallRate:0.1020,name:'Kamar Bayi — Boks, Ayunan, Baby Walker',sub:'Boks & Matras Tidur Bayi, Ayunan Bayi, Baby Walker, Selimut & Bedong, Bantal & Guling Bayi, Sprei Bayi',tags:'boks bayi ayunan baby walker selimut bedong bantal guling sprei kasur bayi'},
+{id:'m06',grp:'FMCG - Ibu & Bayi',lbl:'8.25%',rate:0.0825,mallRate:0.1020,name:'Mainan Bayi & Anak Lengkap',sub:'Mainan & Playmat Bayi, Gigitan Bayi, Boneka, Mainan Peran, Kendaraan Mainan, Sepeda Anak, Tenda Mainan, Mainan Edukasi, Mainan Musik, Lego',tags:'mainan bayi boneka kendaraan mainan sepeda anak tenda edukasi musik lego'},
+{id:'m07',grp:'FMCG - Ibu & Bayi',lbl:'8.25%',rate:0.0825,mallRate:0.1020,name:'Perlengkapan Makan & Botol Susu Bayi',sub:'Kursi Makan Bayi, Dot, Gelas Bayi, Peralatan Makan, Botol Susu & Aksesoris, Sterilizer, Penghangat Botol, Pompa ASI, Kantong ASI',tags:'kursi makan bayi dot gelas botol susu sterilizer pompa asi kantong asi'},
+{id:'m08',grp:'FMCG - Ibu & Bayi',lbl:'8.25%',rate:0.0825,mallRate:0.1020,name:'Perlengkapan Mandi Bayi & Kesehatan Bayi',sub:'Baby Lotion & Cream, Minyak Bayi, Bedak Bayi, Perawatan Mulut Bayi, Bak Mandi Bayi, Handuk Bayi, Sabun & Shampoo Bayi',tags:'baby lotion cream minyak bedak bayi sabun shampoo bak mandi handuk perawatan'},
+{id:'m09',grp:'FMCG - Ibu & Bayi',lbl:'6.75%',rate:0.0675,mallRate:0.0720,name:'Susu Formula & Makanan Bayi (MPASI, Sereal, Camilan)',sub:'Susu Formula, Bubur & Sereal Bayi, Camilan Bayi, Makanan Bayi Lainnya',tags:'susu formula mpasi sereal bubur bayi camilan makanan bayi'},
+{id:'m10',grp:'FMCG - Ibu & Bayi',lbl:'6.5%',rate:0.065,mallRate:0.0720,name:'Vitamin & Suplemen Bayi',sub:'Vitamin & Suplemen Bayi, Perawatan Hidung & Pernafasan Bayi',tags:'vitamin suplemen bayi anak pertumbuhan imunitas'},
+
+// FMCG — KESEHATAN
+{id:'m11',grp:'FMCG - Kesehatan',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Hand Sanitizer',sub:'Hand Sanitizer cair, gel, spray, semua varian',tags:'hand sanitizer antiseptic gel'},
+{id:'m12',grp:'FMCG - Kesehatan',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Obat Bebas, Obat Tradisional & Alat Medis',sub:'Obat Bebas (OTC), Obat Tradisional, Stetoskop, Timbangan, Obat Pereda Nyeri, Alat Lab, Sarung Tangan & Masker Medis, Plester & Perban, P3K, Salep, Antiseptik',tags:'obat obat bebas otc tradisional stetoskop alat medis plester perban p3k salep antiseptik'},
+{id:'m13',grp:'FMCG - Kesehatan',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Keamanan Bayi & Perawatan Diri',sub:'Alat Pijat & Terapi, Popok Dewasa, Perawatan Telinga, Cairan Lensa & Obat Tetes Mata',tags:'alat pijat terapi popok dewasa perawatan telinga lensa kontak tetes mata'},
+{id:'m14',grp:'FMCG - Kesehatan',lbl:'9%',rate:0.09,mallRate:0.0770,name:'Kesehatan Seksual',sub:'Kondom, Pelumas, Penunjang Performa, Kesehatan Seksual Lainnya',tags:'kondom pelumas kesehatan seksual'},
+{id:'m15',grp:'FMCG - Kesehatan',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Alat Ukur Kesehatan & Alat Bantu',sub:'Alat Ukur Tekanan Darah, Alat Ukur Gula Darah, Oximeter, Termometer, Kursi Roda, Alat Bantu Dengar, Perawatan Hidung & Pernafasan',tags:'tensimeter alat ukur tekanan darah gula oximeter termometer kursi roda alat bantu dengar nebulizer'},
+{id:'m16',grp:'FMCG - Kesehatan',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Perawatan Diri — Sikat Gigi, Pembalut, Lensa Kontak',sub:'Anti Nyamuk, Sikat Gigi, Pasta Gigi, Dental Floss, Pembalut & Panty Liner, Menstrual Cup, Lensa Kontak, Tes Kehamilan',tags:'sikat gigi pasta gigi pembalut panty liner menstrual cup lensa kontak tes kehamilan anti nyamuk'},
+{id:'m17',grp:'FMCG - Kesehatan',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Suplemen Makanan — Vitamin, Diet, Kebugaran',sub:'Diet & Detoks, Suplemen Kecantikan, Kebugaran, Vitamin C, D, Multivitamin, Minyak Ikan, Kolagen, Probiotik, Omega-3',tags:'suplemen vitamin diet detoks kebugaran kolagen probiotik minyak ikan omega multivitamin'},
+
+// FMCG — MAKANAN & MINUMAN
+{id:'m18',grp:'FMCG - Makanan',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Makanan Ringan — Snack, Keripik, Biskuit, Kacang',sub:'Biskuit, Kue & Wafer, Keripik & Kerupuk, Biji-bijian, Popcorn, Rumput Laut, Kacang, Dendeng, Buah Kering, Abon, Snack Seafood',tags:'snack keripik kerupuk biskuit wafer kacang popcorn abon dendeng makanan ringan'},
+{id:'m19',grp:'FMCG - Makanan',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Permen & Cokelat',sub:'Permen, Cokelat, Candy',tags:'permen cokelat candy chocolate'},
+{id:'m20',grp:'FMCG - Makanan',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Makanan Kaleng',sub:'Buah Kaleng, Daging Kaleng, Seafood Kaleng, Sayur Kaleng, Sup Kaleng',tags:'makanan kaleng buah daging seafood sayur sup kaleng'},
+{id:'m21',grp:'FMCG - Makanan',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Minuman — Kopi, Teh, Jus, Air Mineral, Energi',sub:'Kopi, Teh, Minuman Cokelat, Minuman Energi & Isotonik, Air Mineral, Jus & Sirup, Minuman Bersoda, Minuman Bubuk Instan, Minuman Tradisional & Herbal',tags:'kopi teh minuman energi isotonik air mineral jus sirup soda bubuk herbal'},
+{id:'m22',grp:'FMCG - Makanan',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Minuman Alkohol',sub:'Bir & Cider, Wine & Champagne, Liquor & Spirits, Sake, Soju, Umeshu',tags:'bir wine champagne liquor spirits sake soju alkohol'},
+{id:'m23',grp:'FMCG - Makanan',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Makanan & Minuman Lainnya',sub:'Produk Makanan & Minuman yang tidak masuk subkategori lain',tags:'makanan minuman lainnya'},
+{id:'m24',grp:'FMCG - Makanan',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Makanan Instan — Mie, Nasi, Hotpot',sub:'Makanan Siap Saji, Nasi & Bubur Instan, Hotpot Instan, Mie & Pasta Instan',tags:'mie instan nasi bubur hotpot siap saji pasta instan'},
+{id:'m25',grp:'FMCG - Makanan',lbl:'9%',rate:0.09,mallRate:0.1020,name:'Roti & Kue',sub:'Roti, Kue & Pie, Pastry',tags:'roti kue pie pastry bakery'},
+{id:'m26',grp:'FMCG - Makanan',lbl:'8.25%',rate:0.0825,mallRate:0.1020,name:'Susu & Olahan — Susu UHT, Yoghurt, Keju, Mentega',sub:'Susu Segar, Susu UHT, Susu Kental Manis, Susu Bubuk, Yoghurt, Krimer, Mentega & Margarin, Keju',tags:'susu uht kental manis bubuk yoghurt krimer mentega margarin keju susu segar'},
+{id:'m27',grp:'FMCG - Makanan',lbl:'6.75%',rate:0.0675,mallRate:0.0620,name:'Bahan Baking — Tepung, Bahan Kue',sub:'Tepung Premix Instan, Tepung, Penyedap Kue, Baking Powder, Pewarna Makanan, Bahan Dekorasi Kue',tags:'tepung baking powder kue dekorasi pewarna bahan kue'},
+{id:'m28',grp:'FMCG - Makanan',lbl:'6.75%',rate:0.0675,mallRate:0.0620,name:'Bahan Pokok — Beras, Mie, Seafood Kering, Rempah',sub:'Biji-bijian & Kacang-kacangan, Seafood Kering, Mie, Beras, Pasta, Makanan Herbal & Tradisional, Minyak, Garam, Rempah-rempah, Bumbu Masak',tags:'beras mie seafood kering rempah bumbu masak minyak garam bahan pokok'},
+{id:'m29',grp:'FMCG - Makanan',lbl:'6.75%',rate:0.0675,mallRate:0.0720,name:'Bumbu Instan, Kaldu, Kecap & Saus',sub:'Kaldu, Saus & Sup Instan, Bumbu Masak Instan, Kecap & Saus Lainnya, Saus Cabai & Sambal',tags:'bumbu instan kaldu saus kecap sambal masak'},
+{id:'m30',grp:'FMCG - Makanan',lbl:'6.75%',rate:0.0675,mallRate:0.0620,name:'Makanan Segar & Beku — Sayur, Buah, Daging, Seafood',sub:'Daging Sapi, Ayam, Ikan, Udang, Sayuran, Buah, Jamur, Makanan Beku Olahan',tags:'daging sapi ayam ikan udang seafood sayur buah segar beku jamur'},
+{id:'m31',grp:'FMCG - Makanan',lbl:'6.75%',rate:0.0675,mallRate:0.1020,name:'Menu Sarapan — Madu, Selai, Sereal, Granola',sub:'Madu & Olesan, Selai & Olesan, Sereal, Granola & Oat, Bar Sereal',tags:'madu selai sereal granola oat menu sarapan'},
+{id:'m32',grp:'FMCG - Makanan',lbl:'6.5%',rate:0.065,mallRate:0.0620,name:'Telur & Es Krim',sub:'Telur, Es Krim',tags:'telur es krim ice cream'},
+{id:'m33',grp:'FMCG - Makanan',lbl:'6.5%',rate:0.065,mallRate:0.0720,name:'Tahu',sub:'Tahu, Produk Kedelai Olahan',tags:'tahu kedelai tempe olahan'},
+
+// FMCG — PERAWATAN & KECANTIKAN
+{id:'m34',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Kosmetik & Makeup',sub:'Foundation, BB & CC Cream, Bedak, Concealer, Bronzer, Contour, Highlighter, Blush, Eyeshadow, Eyeliner, Maskara, Eyebrow, Lipstik, Lip Gloss, Lip Tint, Lip Liner',tags:'kosmetik makeup foundation bedak concealer bronzer eyeshadow eyeliner maskara lipstik lip gloss tint'},
+{id:'m35',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Parfum & Wewangian',sub:'Parfum Pria, Parfum Wanita, Eau de Parfum, Eau de Toilette, Body Mist, Deodoran, Roll-On',tags:'parfum wewangian eau de parfum body mist deodoran roll on fragrance'},
+{id:'m36',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Perawatan Wajah — Toner, Serum, Moisturizer, Sunscreen',sub:'Pembersih Wajah, Toner, Pelembab Wajah, Minyak Wajah, Serum & Essence, Scrub Wajah, Masker Wajah, Sunscreen Wajah, Cream Mata, Treatment Jerawat',tags:'toner serum moisturizer sunscreen pembersih wajah masker scrub skincare perawatan wajah'},
+{id:'m37',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Perawatan Tubuh — Sabun, Lotion, Scrub, Deodoran',sub:'Sabun Mandi, Scrub & Peel Tubuh, Masker Tubuh, Minyak Tubuh, Body Cream, Body Lotion & Body Butter, Deodoran',tags:'sabun mandi lotion body butter scrub deodoran perawatan tubuh'},
+{id:'m38',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Perawatan Rambut — Shampo, Kondisioner, Cat Rambut',sub:'Shampo, Pewarna Rambut, Treatment Rambut, Kondisioner, Hair Styling',tags:'shampo kondisioner cat rambut treatment hair styling perawatan rambut'},
+{id:'m39',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Perawatan Pria — Cukur, Grooming',sub:'Perawatan Tubuh Pria, Pembersih Wajah Pria, Pisau Cukur, Alat Cukur, Trimmers, Shaving & Grooming',tags:'cukur grooming pisau cukur alat cukur trimmers perawatan pria'},
+{id:'m40',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Perawatan Kuku, Tangan & Kaki',sub:'Masker Tangan, Lotion & Cream Tangan/Kaki, Sabun Cuci Tangan, Cat Kuku, Nail Art & Sticker, Kuku Palsu',tags:'cat kuku nail art nail sticker kuku palsu sabun cuci tangan lotion tangan kaki'},
+{id:'m41',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Alat Kecantikan — Hair Dryer, Straightener, Alat Wajah',sub:'Hair Dryer, Peralatan Styling Rambut, Facial Steamer, Alat Pelangsing & Pijat Wajah, Alat Pembersih Wajah, Alat Penghilang Bulu',tags:'hair dryer straightener curling iron facial steamer alat kecantikan alat wajah'},
+{id:'m42',grp:'FMCG - Kecantikan',lbl:'8.25%',rate:0.0825,mallRate:0.0995,name:'Paket & Set Kecantikan',sub:'Paket & Set Kecantikan, Bundle Skincare, Gift Set Kosmetik',tags:'paket set kecantikan bundle skincare gift set beauty'},
+
+// ════════════════════════════════
+// ELEKTRONIK
+// ════════════════════════════════
+{id:'e01',grp:'Elektronik',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Kelistrikan — Stop Kontak, Bel, Saklar, Alarm',sub:'Stop Kontak & Sambungan Kabel, Pengaman Stop Kontak, Penghemat Listrik, Bel, Saklar, Alarm, Anti Petir',tags:'stop kontak sambungan kabel penghemat listrik bel saklar alarm anti petir'},
+{id:'e02',grp:'Elektronik',lbl:'10%',rate:0.10,mallRate:0.1020,name:'Aksesoris Handphone — Casing, Charger, Kabel',sub:'Casing & Skin Handphone, Pelindung Layar, Phone Holder, Charger, Kabel & Adaptor, Travel Adaptor, Tongsis',tags:'casing hp pelindung layar phone holder charger kabel adaptor tongsis aksesoris handphone'},
+{id:'e03',grp:'Elektronik',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Baterai & Powerbank',sub:'Baterai, Powerbank, Powercase, Aksesoris Perangkat Wearable',tags:'baterai powerbank power bank powercase'},
+{id:'e04',grp:'Elektronik',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Media Player — MP3, Radio, CD/DVD Player',sub:'MP3 & MP4 Player, CD, DVD & Blu-ray Player, Voice Recorders, Radio & Pemutar Kaset',tags:'mp3 mp4 player cd dvd blu-ray radio pemutar kaset voice recorder'},
+{id:'e05',grp:'Elektronik',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Konsol Game & Video Game',sub:'PlayStation, Xbox, Nintendo Switch, PS Vita, PSP, Gameboy, Video Game Semua Platform',tags:'ps5 playstation xbox nintendo switch psp gameboy video game konsol gaming'},
+{id:'e06',grp:'Elektronik',lbl:'9.5%',rate:0.095,mallRate:0.1020,name:'Aksesoris Kamera — Tripod, Flash, Lighting, Tas Kamera',sub:'Lighting & Studio Foto, Roll Film, Printer Foto, Tripod, Monopod, Gimbal, Stabilizer, Aksesoris Kamera, Kamera CCTV & Keamanan',tags:'tripod flash lighting studio foto printer foto gimbal stabilizer aksesoris kamera cctv'},
+{id:'e07',grp:'Elektronik',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Suku Cadang Mobil',sub:'Bodi, Rangka, Bemper, Wiper, Knalpot, Velg, Ban, Suspensi, Radiator, Rem, Filter, Busi, Aki, Lampu Mobil',tags:'suku cadang mobil bodi bemper wiper knalpot velg ban suspensi radiator rem busi aki lampu'},
+{id:'e08',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Amplifier, Speaker & Perangkat Audio',sub:'Speaker, Home Theater & Karaoke, AV Receiver, Amplifier & Mixer, Mikrofon & Aksesoris',tags:'amplifier speaker home theater karaoke av receiver mikrofon audio'},
+{id:'e09',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Peralatan Listrik Besar — AC, Mesin Cuci, Kulkas, TV',sub:'AC, AC Portable, Kipas Angin, Mesin Cuci, Pengering Pakaian, Kulkas, Freezer, TV, Penghangat Ruangan',tags:'ac kipas mesin cuci pengering kulkas freezer tv pendingin'},
+{id:'e10',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Peralatan Dapur — Rice Cooker, Blender, Microwave, Air Fryer',sub:'Dispenser, Kompor, Rice Cooker, Blender, Mixer, Microwave, Oven, Air Fryer, Mesin Kopi, Kulkas Wine, Juicer',tags:'rice cooker blender mixer microwave oven air fryer kompor dispenser mesin kopi juicer dapur'},
+{id:'e11',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Peralatan Listrik Kecil — Setrika, Vakum, Mesin Jahit',sub:'Mesin Jahit & Aksesoris, Setrika & Mesin Uap, Air Purifier, Dehumidifier, Penyedot Debu, Flosser Elektrik',tags:'setrika mesin jahit penyedot debu vakum air purifier dehumidifier'},
+{id:'e12',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Rokok Elektronik & Shisha',sub:'Pods, Mods & Hookah, Liquid & Perasa Vape, Aksesoris Rokok Elektronik',tags:'rokok elektronik vape pods mods hookah liquid shisha'},
+{id:'e13',grp:'Elektronik',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Aksesoris Gaming — Mouse, Keyboard, Controller',sub:'Aksesoris Konsol Game, Mouse Gaming, Keyboard Gaming, Controller, Headset Gaming',tags:'mouse gaming keyboard controller headset gaming aksesoris konsol'},
+{id:'e14',grp:'Elektronik',lbl:'6.75%',rate:0.0675,mallRate:0.0720,name:'Earphone, Headphone & Headset',sub:'Earphone, Headphone, Headset, TWS Earbuds, In-ear Monitor',tags:'earphone headphone headset tws earbuds in ear monitor'},
+{id:'e15',grp:'Elektronik',lbl:'6.75%',rate:0.0675,mallRate:0.0720,name:'Aksesoris Laptop — Mouse Pad, Cooling Pad, Webcam',sub:'USB HUB & Card Reader, Webcam, Pelindung Laptop, Cooling Pad, Meja Laptop, Charger Laptop, Mouse Pad',tags:'mouse pad cooling pad webcam usb hub card reader pelindung laptop charger adaptor laptop'},
+{id:'e16',grp:'Elektronik',lbl:'6.75%',rate:0.0675,mallRate:0.0720,name:'Keyboard & Mouse Komputer',sub:'Mouse, Keyboard, Drawing Tablet, Keyboard & Mouse Lainnya',tags:'mouse keyboard drawing tablet komputer pc'},
+{id:'e17',grp:'Elektronik',lbl:'6.75%',rate:0.0675,mallRate:0.0770,name:'Modem, Router & Jaringan',sub:'Modem & Router Wireless, Repeater, Wireless Adapter, Switch Internet, Kabel Network',tags:'modem router wireless repeater wifi jaringan network kabel'},
+{id:'e18',grp:'Elektronik',lbl:'6.5%',rate:0.065,mallRate:0.0620,name:'Peralatan Rumah Tangga Besar (AC, Mesin Cuci) — 6.5%',sub:'Mesin Cuci, AC, Kipas Angin, Pengering Pakaian — sub-kategori 6.5%',tags:'ac mesin cuci kipas angin pengering'},
+{id:'e19',grp:'Elektronik',lbl:'6.5%',rate:0.065,mallRate:0.0720,name:'Kamera Drone & Lensa Kamera',sub:'Drone, Kamera Mirrorless, DSLR, Action Cam, Kamera Pocket, Kamera Instan, Lensa, Aksesoris Drone',tags:'drone kamera mirrorless dslr action cam kamera pocket instan lensa'},
+{id:'e20',grp:'Elektronik',lbl:'6.5%',rate:0.065,mallRate:0.0620,name:'Sound Card Komputer',sub:'Sound Card, Komponen Audio Desktop',tags:'sound card audio komputer komponen'},
+{id:'e21',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Proyektor & Layar Proyektor',sub:'Proyektor, Layar Proyektor, Pointer Presentasi',tags:'proyektor layar presentasi'},
+{id:'e22',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0470,name:'Handphone & Smartphone',sub:'iPhone, Samsung Galaxy, Xiaomi, OPPO, Vivo, Realme, OnePlus, Nokia, Motorola',tags:'hp handphone smartphone iphone samsung xiaomi oppo vivo realme oneplus nokia motorola'},
+{id:'e23',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0470,name:'Tablet & iPad',sub:'iPad, Samsung Tab, Xiaomi Pad, Lenovo Tab, Huawei MatePad',tags:'tablet ipad samsung tab xiaomi pad lenovo huawei matebook'},
+{id:'e24',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Laptop & Notebook',sub:'MacBook, Dell, ASUS, Lenovo ThinkPad, HP, Acer, MSI, Razer',tags:'laptop notebook macbook dell asus lenovo thinkpad hp acer msi razer'},
+{id:'e25',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Desktop PC, PC Mini & All-in-One',sub:'PC Desktop, PC Mini, Server PC, All-in-One Desktop',tags:'pc desktop mini all in one server komputer'},
+{id:'e26',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Komponen PC — Processor, GPU, RAM, SSD, Motherboard',sub:'Processor (CPU), GPU, RAM, SSD, Motherboard, Power Supply, Casing Komputer, Fan & Heatsink, UPS',tags:'processor cpu gpu vga ram ssd motherboard power supply casing pc komponen'},
+{id:'e27',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Monitor Komputer',sub:'Monitor Gaming, Monitor IPS, Monitor 4K, Monitor Kurva',tags:'monitor komputer gaming ips 4k kurva layar'},
+{id:'e28',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Penyimpanan Data — SSD, HDD, Flashdisk, NAS',sub:'SSD External/Internal, Hard Disk, NAS, Flashdisk & OTG, Casing Hard Disk',tags:'ssd hdd hard disk nas flashdisk otg penyimpanan data'},
+{id:'e29',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Printer, Scanner & Mesin Kantor',sub:'Printer Inkjet, Laser, Scanner, Mesin Fotokopi, Printer Thermal & Barcode, 3D Printer, Mesin Absensi',tags:'printer scanner fotocopy mesin kantor inkjet laser thermal barcode 3d printer absensi'},
+{id:'e30',grp:'Elektronik',lbl:'5.25%',rate:0.0525,mallRate:0.0420,name:'Smartwatch & Fitness Tracker',sub:'Smartwatch, Fitness Tracker, Perangkat VR, Pelacak GPS',tags:'smartwatch fitness tracker vr gps wearable'},
+
+// ════════════════════════════════
+// LIFESTYLE
+// ════════════════════════════════
+{id:'l01',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Alat Melukis & Menggambar',sub:'Pensil Warna, Krayon & Pastel, Cat Air, Cat Minyak, Cat Akrilik, Kuas, Kanvas, Buku Gambar & Sketsa',tags:'pensil warna krayon cat air minyak akrilik kuas kanvas buku gambar sketsa melukis'},
+{id:'l02',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Buku & Majalah — Majalah, Koran',sub:'Majalah & Koran (Bisnis, Gaya Hidup, Remaja), Buku & Alat Tulis Lainnya',tags:'majalah koran bisnis gaya hidup remaja buku'},
+{id:'l03',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Bubble Wrap & Kemasan',sub:'Bubble Wrap, Perlengkapan Kemasan',tags:'bubble wrap kemasan packaging'},
+{id:'l04',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Komik & Buku Audio',sub:'Komik, Buku Audio, Buku Bacaan Lainnya',tags:'komik manga buku audio bacaan'},
+{id:'l05',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Alat & Aksesoris Musik',sub:'Keyboard & Piano, Alat Musik Perkusi, Alat Musik Tiup, Ukulele, Gitar & Bass, Aksesoris Musik',tags:'keyboard piano gitar bass ukulele perkusi alat musik aksesoris musik'},
+{id:'l06',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Hobi & Koleksi — Action Figure, Diecast, Board Game',sub:'Action Figure, Patung, Mecha Model & Diecast, Koleksi Penggemar, Koleksi Anime, Koin & Uang Kertas, Board Game, Mainan Sulap, Rubik',tags:'action figure diecast koleksi anime manga koin uang kertas board game rubik mainan sulap'},
+{id:'l07',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'CD, DVD, Bluray & Piringan Hitam',sub:'CD, DVD & Bluray, Piringan Hitam, Album Foto',tags:'cd dvd bluray piringan hitam vinyl album foto'},
+{id:'l08',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Aksesori & Suku Cadang Mobil',sub:'Suku Cadang Mobil, Oli & Pelumas Kendaraan, Aksesoris Interior Mobil (Parfum Mobil, Karpet, dll)',tags:'suku cadang mobil oli pelumas aksesoris mobil interior eksterior parfum mobil karpet'},
+{id:'l09',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Aksesoris & Perlengkapan Hewan Peliharaan',sub:'Mangkuk, Kalung Hewan, Mainan Hewan, Kandang, Tempat Tidur Hewan, Grooming Hewan, Litter, Makanan Hewan',tags:'hewan peliharaan kucing anjing kandang makanan kucing anjing grooming litter'},
+{id:'l10',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Alat Tulis — Pulpen, Pensil, Spidol, Highlighter',sub:'Pulpen & Tinta, Pensil, Penghapus & Tipe X, Spidol, Highlighter, Buku Tulis & Kertas, Notebook',tags:'pulpen pensil spidol highlighter penghapus tipe x buku tulis notebook alat tulis'},
+{id:'l11',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Perlengkapan Sekolah & Kantor',sub:'Kalkulator, Gunting, Lem, Stapler, Staples, Klip Kertas, Pembolong, Stempel, Lanyard, Folder, Organizer Kertas, Kalender',tags:'kalkulator gunting lem stapler klip kertas pembolong stempel lanyard folder organizer kantor sekolah'},
+{id:'l12',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Souvenir & Hadiah',sub:'Kipas Tangan, Gantungan Kunci, Celengan, Magnet Kulkas, Souvenir',tags:'souvenir hadiah gantungan kunci celengan magnet kulkas kipas tangan'},
+{id:'l13',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0995,name:'Oli & Pelumas Kendaraan',sub:'Oli Mesin, Aditif & Penghemat BBM, Gemuk & Pelumas, Coolant, Pelumas Rem',tags:'oli mesin pelumas coolant aditif bahan bakar kendaraan'},
+{id:'l14',grp:'Lifestyle',lbl:'8.25%',rate:0.0825,mallRate:0.1045,name:'Aksesoris Eksterior & Interior Mobil',sub:'Hiasan Mobil, Stiker, Karpet Lumpur, Spion, Aksesoris Plat, Karpet Mobil, Setir & Sarung Setir, Jok, Holder HP, Kamera Parkir',tags:'aksesoris mobil stiker karpet spion setir jok holder hp kamera parkir'},
+{id:'l15',grp:'Lifestyle',lbl:'8.25%',rate:0.0825,mallRate:0.1045,name:'Sepeda Motor — Aksesoris & Suku Cadang',sub:'Aksesoris Sepeda Motor (Karpet, Speedometer, Sarung, Stiker, Spion), Helm & Aksesoris Pengendara, Suku Cadang Motor',tags:'aksesoris motor karpet speedometer sarung stiker spion helm suku cadang motor'},
+{id:'l16',grp:'Lifestyle',lbl:'9.5%',rate:0.095,mallRate:0.1170,name:'Lampu — Semua Jenis Lampu',sub:'Lampu LED, Lampu Hias, Lampu Rumah, Lampu Jalan',tags:'lampu led hias rumah penerangan'},
+{id:'l17',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Alat Pengaman Rumah — Brankas, Gembok, APAR',sub:'Brankas, Pemadam Api (APAR), Perangkat Pintu & Gembok, Alat Pengaman Lainnya',tags:'brankas pemadam api apar gembok kunci alat pengaman rumah'},
+{id:'l18',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Alat Pertukangan & Renovasi Rumah',sub:'Bor, Obeng, Gergaji, Palu, Tang, Paku, Sekrup, Mesin Gerinda, Meteran, Cat & Pelapis Dinding, Pompa Air',tags:'bor obeng gergaji palu tang paku sekrup gerinda meteran cat dinding pompa air pertukangan renovasi'},
+{id:'l19',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Dekorasi & Furnitur Rumah',sub:'Tirai, Bingkai Foto, Wallpaper, Jam Dinding, Karpet, Vas, Lilin, Cermin, Sofa, Lemari, Rak, Meja, Tempat Tidur',tags:'dekorasi rumah tirai bingkai foto wallpaper jam dinding karpet vas lilin cermin sofa lemari rak meja'},
+{id:'l20',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perlengkapan Kamar Mandi',sub:'Kloset, Handuk, Kepala Shower, Rak Kamar Mandi, Bak Mandi, Cermin Kamar Mandi',tags:'kloset handuk shower rak kamar mandi bak mandi bathtub'},
+{id:'l21',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perlengkapan Kamar Tidur — Kasur, Bantal, Sprei',sub:'Matras, Selimut, Bantal, Sprei, Sarung Bantal, Guling, Kelambu, Matras Pendingin',tags:'kasur matras selimut bantal sprei sarung bantal guling kelambu kamar tidur'},
+{id:'l22',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Organizer & Perlengkapan Rumah',sub:'Gantungan, Box Penyimpanan, Tas & Keranjang Laundry, Organizer Meja, Tempat Tisu, Organizer Lemari',tags:'organizer box penyimpanan keranjang laundry tempat tisu lemari meja perlengkapan rumah'},
+{id:'l23',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perawatan Rumah — Detergen, Pembersih, Tisu',sub:'Detergen, Pembersih Lantai, Tisu, Tisu Toilet, Sapu, Kain Pel, Spons, Pengharum Pakaian, Pembasmi Hama',tags:'detergen pembersih lantai tisu toilet sapu kain pel spons hama pengharum pakaian'},
+{id:'l24',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perlengkapan Dapur — Pisau, Panci, Wajan, Sendok',sub:'Penggorengan, Panci, Spatula, Talenan, Pisau & Gunting Dapur, Gelas Takar, Saringan, Parutan, Tempat Makan',tags:'pisau panci wajan sendok spatula talenan gelas takar saringan parutan tempat makan dapur'},
+{id:'l25',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Taman & Berkebun',sub:'Tanaman, Pot & Planter, Tanah & Media Tanam, Pupuk, Bibit, Peralatan Berkebun, Mesin Potong Rumput',tags:'tanaman pot planter tanah pupuk bibit berkebun mesin potong rumput taman'},
+{id:'l26',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perlengkapan Pesta & Dekorasi Acara',sub:'Balon, Backdrop & Spanduk, Kartu Ucapan, Peralatan Makan Sekali Pakai, Topi & Topeng Pesta',tags:'balon backdrop spanduk kartu ucapan pesta dekorasi acara topeng'},
+{id:'l27',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Perlengkapan Keagamaan',sub:'Perlengkapan Keagamaan, Tasbih, Al-Quran, Alkitab, Aksesori Ibadah',tags:'perlengkapan keagamaan tasbih al quran alkitab ibadah agama'},
+{id:'l28',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Aksesoris Olahraga & Outdoor',sub:'Payung, Sport Tape, Stopwatch, Tas Sepatu Olahraga, Gelang Olahraga, Topi Olahraga, Alat Training, Alat Pelindung Gym',tags:'aksesoris olahraga outdoor payung sport tape stopwatch tas sepatu gelang topi training pelindung gym'},
+{id:'l29',grp:'Lifestyle',lbl:'10%',rate:0.10,mallRate:0.1170,name:'Alat Olahraga & Perlengkapan Outdoor Lengkap',sub:'Sepeda & Aksesoris, Camping & Hiking, Bola Kaki, Bola Basket, Bulu Tangkis, Tenis, Fitness, Yoga, Renang, Pancing, Skateboard',tags:'sepeda camping hiking bola kaki basket bulu tangkis tenis fitness yoga renang pancing skateboard olahraga outdoor'},
+{id:'l30',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Bunga & Dekorasi Rumah Tambahan',sub:'Bunga, Kursi & Bangku, Minyak Esensial, Pengharum Ruangan',tags:'bunga kursi bangku minyak esensial pengharum ruangan dekorasi'},
+{id:'l31',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Furnitur — Kursi & Bangku',sub:'Kursi, Bangku, Stool, Kursi Tamu, Kursi Makan, Bangku Anak',tags:'kursi bangku stool tamu makan anak furnitur'},
+{id:'l32',grp:'Lifestyle',lbl:'6.5%',rate:0.065,mallRate:0.0620,name:'Peralatan Makan — Piring, Gelas, Mug, Sendok',sub:'Cangkir, Mug & Gelas, Piring, Mangkuk, Botol Minum, Alat Makan, Sedotan, Sealer',tags:'piring gelas mug cangkir mangkuk botol minum sendok garpu sealer peralatan makan'},
+{id:'l33',grp:'Lifestyle',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Buku Bacaan — Non-Fiksi & Fiksi',sub:'Buku Anak, Buku Pendidikan, Sains, Bisnis, Pengembangan Diri, Biografi, Sejarah, Agama, Fiksi, Romansa',tags:'buku bacaan non fiksi fiksi anak pendidikan bisnis pengembangan diri biografi sejarah agama romansa'},
+
+// ════════════════════════════════
+// KENDARAAN
+// ════════════════════════════════
+{id:'v01',grp:'Kendaraan',lbl:'2.5%',rate:0.025,mallRate:0.0250,name:'Mobil (Unit Kendaraan)',sub:'Pembelian unit Mobil secara langsung',tags:'mobil unit kendaraan beli'},
+{id:'v02',grp:'Kendaraan',lbl:'2.5%',rate:0.025,mallRate:0.0250,name:'Sepeda Motor (Unit Kendaraan)',sub:'Pembelian unit Sepeda Motor secara langsung',tags:'sepeda motor unit kendaraan beli motor'},
+
+// ════════════════════════════════
+// TIKET, VOUCHER & LAYANAN
+// ════════════════════════════════
+{id:'t01',grp:'Tiket & Voucher',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Ritel & Belanja',sub:'Voucher Ritel, Gift Card Belanja',tags:'voucher ritel belanja gift card'},
+{id:'t02',grp:'Tiket & Voucher',lbl:'9%',rate:0.09,mallRate:0.0720,name:'Gaming — Top-up Game, Voucher Game',sub:'Top-up Mobile Legends, Free Fire, PUBG, Genshin Impact, Voucher Game Online',tags:'top up game mobile legends free fire pubg genshin impact voucher gaming'},
+{id:'t03',grp:'Tiket & Voucher',lbl:'8.25%',rate:0.0825,mallRate:0.0770,name:'E-Money — GoPay, OVO, Dana, ShopeePay, Pulsa, Data',sub:'Top-up GoPay, OVO, Dana, ShopeePay, LinkAja, Pulsa, Data Seluler, Listrik, Gas & Air',tags:'e-money gopay ovo dana shopeepay linkaja pulsa data listrik gas air top up'},
+{id:'t04',grp:'Tiket & Voucher',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Streaming, Layanan Digital & Tiket Event',sub:'Voucher Streaming (Netflix, Spotify), Tiket Event, Konser, Pameran, Layanan Digital',tags:'streaming netflix spotify tiket event konser pameran layanan digital'},
+{id:'t05',grp:'Tiket & Voucher',lbl:'9.5%',rate:0.095,mallRate:0.0770,name:'Travel & Voucher Hotel',sub:'Voucher Hotel, Tiket Penerbangan, Paket Tour, Travel',tags:'voucher hotel tiket penerbangan paket tour travel'},
+];
+
+const LBCOL = {A:'bg-red',B:'bg-ora',C:'bg-yel',D:'bg-grn',E:'bg-cyn',K:'bg-vio'};
+const PCTCOL = {A:'pct-hi',B:'pct-mid',C:'pct-mid',D:'pct-lo',E:'pct-xlo',K:'pct-xlo'};
+let selCat = CATS[0];
+
+function buildCats(list){
+  const g = document.getElementById('cat-grid');
+  g.innerHTML = list.map(c=>`
+    <div class="cat-item${c.id===selCat.id?' sel':''}" onclick="pickCat('${c.id}')">
+      <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">
+        <span class="ci-lbl ${LBCOL[c.lbl]}">${c.lbl}</span>
+        <span class="ci-name">${c.name}</span>
+      </div>
+      <div class="ci-sub">${c.sub}</div>
+      <span class="ci-badge ${PCTCOL[c.lbl]}">${(c.rate*100).toFixed(2)}%</span>
+    </div>`).join('');
+}
+
+function filterCat(){
+  const q = document.getElementById('cat-search').value.toLowerCase();
+  buildCats(q ? CATS.filter(c=>(c.name+c.sub+c.tags+c.lbl).toLowerCase().includes(q)) : CATS);
+}
+
+function pickCat(id){
+  selCat = CATS.find(c=>c.id===id)||selCat;
+  const st=document.getElementById('seller').value;
+  const isMall=st==='mall';
+  const dispRate=isMall?(selCat.mallRate||selCat.rate):selCat.rate;
+  const dispLbl=isMall?'Mall':st==='star'?'Star':'Non-Star';
+  document.getElementById('sel-cat-name').textContent=`— ${selCat.name} · ${(dispRate*100).toFixed(2)}% (${dispLbl})`;
+  buildCats(document.getElementById('cat-search').value.toLowerCase()
+    ? CATS.filter(c=>(c.name+c.sub+c.tags+c.lbl).toLowerCase().includes(document.getElementById('cat-search').value.toLowerCase()))
+    : CATS);
+  calc();
+}
+
+function sw(btn,id){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tab-'+id).classList.add('on');
+}
+
+function xpand(id,cb){
+  const el=document.getElementById(id);
+  if(el) el.style.display=cb.checked?'block':'none';
+}
+
+function fmt(n){return'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID')}
+function fmtPct(n){return(n*100).toFixed(2)+'%'}
+
+function calc(){
+  const price=parseFloat(document.getElementById('price').value)||0;
+  const disc=parseFloat(document.getElementById('disc').value)||0;
+  const hpp=parseFloat(document.getElementById('hpp').value)||0;
+  const qty=parseInt(document.getElementById('qty').value)||1;
+
+  const sellerType=document.getElementById('seller').value;
+  const mall=sellerType==='mall';
+  const sellerLabel=mall?'Shopee Mall':sellerType==='star'?'Star/Star+':'Non-Star';
+  let rate=mall?(selCat.mallRate||selCat.rate):selCat.rate;
+
+  document.getElementById('sel-cat-name').textContent=`— ${selCat.name} · ${(rate*100).toFixed(2)}% (${sellerLabel})`;
+
+  const netto=Math.max(0,price-disc);
+  const adminFee=netto*rate;
+  const prosesFee=1250;
+
+  // GOE
+  const goeOn=document.getElementById('goe').checked;
+  let goeFee=0,goeLabel='';
+  if(goeOn){
+    const rv=(document.querySelector('input[name="gsz"]:checked').value||'0.08,40000').split(',');
+    const goePct=parseFloat(rv[0]);
+    const goeMax=parseFloat(rv[1]);
+    const adsOn=document.getElementById('ads').checked;
+    const adsPctRaw=adsOn?(parseFloat(document.getElementById('adspct').value)||0)/100:0;
+    let effPct=goePct;
+    if(adsOn&&adsPctRaw>=0.03) effPct=Math.max(0.01,goePct-0.025);
+    else if(adsOn&&adsPctRaw>=0.005) effPct=Math.max(0.01,goePct-0.015);
+    goeFee=Math.min(netto*effPct,goeMax);
+    const dstr=adsOn&&adsPctRaw>=0.03?' ✓diskon ads -2.5%':adsOn&&adsPctRaw>=0.005?' ✓diskon ads -1.5%':'';
+    goeLabel=`GOE ${(goePct*100).toFixed(0)}% → efektif ${(effPct*100).toFixed(1)}%${dstr}, maks ${fmt(goeMax)}`;
+    if(document.getElementById('ads-note')){
+      if(adsPctRaw>=0.03) document.getElementById('ads-note').textContent='✅ Memenuhi threshold diskon GOE penuh (-2.5%)';
+      else if(adsPctRaw>=0.005) document.getElementById('ads-note').textContent='⚡ Diskon GOE parsial (-1.5%). Naikkan ke ≥3% untuk diskon penuh.';
+      else document.getElementById('ads-note').textContent='ℹ️ Iklan aktif tapi belum memenuhi syarat diskon GOE.';
+    }
+  }
+
+  const adsOn2=document.getElementById('ads').checked;
+  const adsPctRaw2=adsOn2?(parseFloat(document.getElementById('adspct').value)||0)/100:0;
+  const adsFee=adsOn2?price*adsPctRaw2:0;
+
+  const poOn=document.getElementById('po').checked;
+  const poFee=poOn?netto*0.03*qty:0;
+
+  const splOn=document.getElementById('spl').checked;
+  let splFee=0;
+  if(splOn){const rv=document.querySelector('input[name="spt"]:checked').value;splFee=netto*parseFloat(rv);}
+
+  const fsOn=document.getElementById('fs').checked;
+  const fsPct=fsOn?(parseFloat(document.getElementById('fspct').value)||0)/100:0;
+  const fsFee=fsOn?price*fsPct:0;
+
+  const vcOn=document.getElementById('vc').checked;
+  const vcFee=vcOn?parseFloat(document.getElementById('vcamt').value)||0:0;
+
+  const rtOn=document.getElementById('rt').checked;
+  const rtFee=rtOn?10000:0;
+
+  const afOn=document.getElementById('af').checked;
+  const afFee=afOn?netto*(parseFloat(document.getElementById('afpct').value)||0)/100:0;
+
+  const pkOn=document.getElementById('pk').checked;
+  const pkFee=pkOn?parseFloat(document.getElementById('pkamt').value)||0:0;
+
+  const shopeeTotal=(adminFee+prosesFee+goeFee+adsFee+poFee+splFee+fsFee+vcFee+rtFee+afFee);
+  const netIncome=price-shopeeTotal;
+  const profit=netIncome-hpp-pkFee;
+  const marginPct=price>0?(profit/price*100):0;
+  const feePct=price>0?(shopeeTotal/price*100):0;
+
+  // METRICS
+  document.getElementById('r-price').textContent=fmt(price*qty);
+  document.getElementById('r-fee').textContent=fmt(shopeeTotal*qty);
+  document.getElementById('r-net').textContent=fmt(netIncome*qty);
+  document.getElementById('r-profit').textContent=(profit>=0?'':'-')+fmt(Math.abs(profit)*qty);
+  document.getElementById('r-profit').className='mv '+(profit>=0?'grn':'red');
+  document.getElementById('r-profit-mc').className='mc '+(profit>=0?'hl':'dng');
+  const mClamped=Math.max(0,Math.min(100,marginPct*2));
+  document.getElementById('r-ptr').style.left=mClamped+'%';
+  document.getElementById('r-margin-lbl').textContent='Margin: '+marginPct.toFixed(1)+'%';
+  document.getElementById('bk-unit').textContent='× '+qty+' unit';
+
+  // BREAKDOWN
+  const rows=[];
+  rows.push({n:'Harga jual × '+qty+' unit',v:fmt(price*qty),cls:'pos'});
+  if(disc>0) rows.push({n:'Diskon seller (dari harga netto)',v:'−'+fmt(disc*qty),cls:'neg'});
+  const rateNote=mall?` Mall: ${(rate*100).toFixed(2)}%`:`Non-Star/Star: ${(rate*100).toFixed(2)}%`;
+  rows.push({n:`Biaya Admin ${selCat.grp||''} · ${selCat.name} (${rateNote})`,v:'−'+fmt(adminFee*qty),cls:'neg'});
+  rows.push({n:'Biaya proses pesanan × '+qty,v:'−'+fmt(prosesFee*qty),cls:'neg'});
+  if(goeOn) rows.push({n:goeLabel,v:'−'+fmt(goeFee*qty),cls:'neg'});
+  if(adsOn2&&adsFee>0) rows.push({n:`Biaya iklan (${(adsPctRaw2*100).toFixed(1)}% × harga jual)`,v:'−'+fmt(adsFee*qty),cls:'neg'});
+  if(poOn) rows.push({n:`Pre-order +3% × ${qty} unit`,v:'−'+fmt(poFee),cls:'neg'});
+  if(splOn){const sr=document.querySelector('input[name="spt"]:checked').value;rows.push({n:`SPayLater Xtra ${parseFloat(sr)*100}%`,v:'−'+fmt(splFee*qty),cls:'neg'});}
+  if(fsOn) rows.push({n:`Flash Sale diskon (${(fsPct*100).toFixed(0)}%)`,v:'−'+fmt(fsFee*qty),cls:'neg'});
+  if(vcOn) rows.push({n:'Voucher toko',v:'−'+fmt(vcFee*qty),cls:'neg'});
+  if(afOn) rows.push({n:`Komisi afiliasi (${(parseFloat(document.getElementById('afpct').value)||0).toFixed(1)}%)`,v:'−'+fmt(afFee*qty),cls:'neg'});
+  if(rtOn) rows.push({n:'Subsidi retur (estimasi)',v:'−'+fmt(rtFee),cls:'neg'});
+  rows.push({n:'<strong>Total Potongan Shopee</strong>',v:'−'+fmt(shopeeTotal*qty),cls:'neg',tot:true});
+  rows.push({n:'<strong>Pendapatan Bersih Diterima</strong>',v:fmt(netIncome*qty),cls:'pos',tot:true,inc:true});
+  document.getElementById('bk-rows').innerHTML=rows.map(r=>
+    `<div class="bk-row${r.tot?' tot':''}${r.inc?' inc':''}">
+      <span class="bk-n">${r.n}</span>
+      <span class="bk-v ${r.cls}">${r.v}</span>
+    </div>`).join('');
+
+  // HPP
+  document.getElementById('hpp-box').innerHTML=`
+    <div class="hpp-detail">
+      <div class="hpp-r"><span>Pendapatan bersih (×${qty})</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--g2)">${fmt(netIncome*qty)}</span></div>
+      <div class="hpp-r"><span>HPP / Modal (×${qty})</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--r3)">−${fmt(hpp*qty)}</span></div>
+      ${pkOn?`<div class="hpp-r"><span>Packaging (×${qty})</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--r3)">−${fmt(pkFee*qty)}</span></div>`:''}
+      <div class="hpp-r sep">
+        <span>Keuntungan Bersih</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${profit>=0?'var(--g2)':'var(--r3)'}">${profit>=0?fmt(profit*qty):'−'+fmt(Math.abs(profit)*qty)}</span>
+      </div>
+      <div class="hpp-r"><span>Margin Keuntungan</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${marginPct>=20?'var(--g2)':marginPct>=10?'var(--y2)':'var(--r3)'}">${marginPct.toFixed(2)}%</span></div>
+      <div class="hpp-r"><span>% Total Potongan Shopee</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--r3)">${feePct.toFixed(2)}%</span></div>
+    </div>`;
+
+  // RE-PRICING
+  const targetProfit=hpp*0.3;
+  const hjIdeal=feePct<100?((hpp+pkFee+targetProfit)/(1-shopeeTotal/price)):0;
+  document.getElementById('rp-grid').innerHTML=`
+    <div class="rp-card"><div class="rp-lbl">HPP + Packaging</div><div class="rp-val">${fmt(hpp+pkFee)}</div></div>
+    <div class="rp-card"><div class="rp-lbl">% Total Potongan</div><div class="rp-val">${feePct.toFixed(1)}%</div></div>
+    <div class="rp-card"><div class="rp-lbl">Target Profit (30% HPP)</div><div class="rp-val">${fmt(targetProfit)}</div></div>
+    <div class="rp-card" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25)"><div class="rp-lbl">Harga Jual Ideal</div><div class="rp-val" style="color:#4ade80">${hjIdeal>0?fmt(hjIdeal):'—'}</div></div>`;
+
+  // TIPS
+  const tips=[];
+  if(profit<0) tips.push({t:'tip-r',i:'🚨',m:`<strong>RUGI!</strong> Keuntungan negatif ${fmt(Math.abs(profit))} per unit. Naikkan harga atau kurangi biaya.`});
+  else if(marginPct<10) tips.push({t:'tip-r',i:'⚠️',m:`Margin hanya <strong>${marginPct.toFixed(1)}%</strong> — sangat tipis. Risiko rugi saat ada retur/kerusakan.`});
+  else if(marginPct<20) tips.push({t:'tip-y',i:'📊',m:`Margin <strong>${marginPct.toFixed(1)}%</strong> — cukup tapi perlu dioptimalkan. Target idealnya 25–40%.`});
+  else tips.push({t:'tip-g',i:'✅',m:`Margin sehat <strong>${marginPct.toFixed(1)}%</strong>! Pertahankan strategi ini.`});
+  if(!adsOn2&&goeOn) tips.push({t:'tip-y',i:'💡',m:'Aktifkan Shopee Ads ≥3% GMV untuk dapat <strong>diskon GOE -2.5%</strong> otomatis.'});
+  if(adsOn2&&adsPctRaw2>0&&adsPctRaw2<0.03&&goeOn) tips.push({t:'tip-y',i:'⚡',m:`Naikkan budget iklan ke min. <strong>3%</strong> untuk diskon GOE penuh (sekarang ${(adsPctRaw2*100).toFixed(1)}%).`});
+  if(disc>0) tips.push({t:'tip-b',i:'ℹ️',m:'Biaya admin dihitung dari harga netto (setelah diskon seller), bukan harga asal.'});
+  if(!rtOn) tips.push({t:'tip-y',i:'🛡️',m:'Aktifkan hitung subsidi retur (mulai Jun 2026: Rp 10.000/retur) untuk estimasi lebih akurat.'});
+  if(selCat.lbl==='B') tips.push({t:'tip-b',i:'💎',m:`<strong>${selCat.name}</strong> masuk Kategori B (${(selCat.rate*100).toFixed(1)}%). Bukan Kategori A — sudah benar!`});
+  const tb=document.getElementById('tips-box');
+  tb.innerHTML=tips.length?tips.map(t=>`<div class="tip ${t.t}"><span class="tip-ic">${t.i}</span><div>${t.m}</div></div>`).join(''):'';
+  tb.style.display=tips.length?'block':'none';
+}
+
+// INIT
+buildCats(CATS);
+pickCat('a1');
+</script>
+</body>
+</html>
